@@ -21,6 +21,8 @@ free classes (coreui.io/bootstrap/docs). How the Tabler classes translate:
   a project's primary may be any colour.
 """
 
+from collections.abc import Callable
+
 COREUI_BUTTON_CLASSES: dict[str, str] = {
     "workflow:badge-primary": "badge bg-primary-subtle text-primary-emphasis",
     "workflow:badge-secondary": "badge bg-secondary-subtle text-secondary-emphasis",
@@ -131,4 +133,41 @@ COREUI_BUTTON_CLASSES: dict[str, str] = {
     "manage:trace-not-evaluated": "badge bg-warning-subtle text-warning-emphasis",
     "manage:trace-skipped": "badge bg-secondary-subtle text-secondary-emphasis",
     "manage:trace-not-reached": "badge bg-secondary-subtle text-secondary-emphasis",
+    # Experimental navigation (django-crud-views' crud_views_experimental app; upstream #423, #425, #430). Registered
+    # only when that app is installed, see theme_button_classes(). The top:* values serve projects that use upstream's
+    # stock navbar.html; the sidebar has its own items-only template (navigation/menu_sidebar.html). The tree keys
+    # carry the theme's cv-coreui-tree* classes, which crud_views_coreui.css sizes for the sidebar; upstream's visual
+    # defaults yield to them since #430. Link colour is set in the CSS (no text-reset, whose !important would fight
+    # the current-item colour); the group drops upstream's underline.
+    "experimental-navigation-top:wrapper": "cv-experimental-navigation-top",
+    "experimental-navigation-top:list": "navbar-nav",
+    "experimental-navigation-top:item": "nav-item dropdown",
+    "experimental-navigation-top:link": "nav-link",
+    "experimental-navigation-top:dropdown-link": "dropdown-item",
+    "experimental-navigation-top:link-active": "active",
+    "experimental-navigation-top:link-section": "active",
+    "experimental-navigation-top:toggle": "nav-link dropdown-toggle",
+    "experimental-navigation-top:group": "dropdown-header",
+    "experimental-navigation-top:dropdown": "dropdown-menu",
+    "experimental-navigation-tree:wrapper": "cv-experimental-navigation-tree cv-coreui-tree",
+    "experimental-navigation-tree:list": "list-unstyled mb-0 cv-coreui-tree-list",
+    "experimental-navigation-tree:item": "position-relative cv-coreui-tree-item",
+    "experimental-navigation-tree:link": (
+        "d-flex align-items-center gap-2 rounded px-2 py-1 text-decoration-none cv-coreui-tree-row"
+    ),
+    "experimental-navigation-tree:link-active": "bg-primary-subtle text-primary-emphasis fw-semibold",
+    "experimental-navigation-tree:link-section": "fw-semibold",
+    "experimental-navigation-tree:toggle": "btn btn-ghost-secondary btn-sm cv-coreui-tree-toggle",
+    "experimental-navigation-tree:group": "text-uppercase text-body-secondary small fw-medium cv-coreui-tree-row",
 }
+
+
+def theme_button_classes(is_installed: Callable[[str], bool]) -> dict[str, str | None]:
+    """The class table to register: the workflow and experimental navigation keys only when their app is installed
+    (upstream registers their defaults only then, so a key for an absent app has no upstream key to extend)."""
+    classes = dict(COREUI_BUTTON_CLASSES)
+    if not is_installed("crud_views_workflow"):
+        classes = {key: value for key, value in classes.items() if not key.startswith("workflow:")}
+    if not is_installed("crud_views_experimental"):
+        classes = {key: value for key, value in classes.items() if not key.startswith("experimental-navigation-")}
+    return classes

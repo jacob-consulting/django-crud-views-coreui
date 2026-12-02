@@ -97,3 +97,57 @@
 .cv-coreui-table > .table-container > .card-footer .pagination {
   margin-bottom: 0;
 }
+
+/* Experimental navigation tree (django-crud-views' crud_views_experimental; upstream #430, tracker N2). Upstream's
+   navigation.css sizes the tree for a full-width Bootstrap page (2.5rem disclosure column and rows, .5rem 1rem padding,
+   1rem text) but keeps those visual defaults in :where(), so these classes win whatever the load order. The tree:*
+   class keys (buttons.py) put them on the wrapper, lists, items, rows (links and group headings) and toggles; the
+   sizes suit a narrow card beside CoreUI's sidebar. */
+.cv-coreui-tree {
+  font-size: 0.875rem;
+}
+
+/* Upstream's small-text size is a :where() default too, so CoreUI's .small (.875em, relative to the tree's .875rem:
+   12.25px) beats it: restore .875rem. Upstream's nested indent (margin-inline-start on the panel) needs no rule:
+   CoreUI's .list-unstyled resets only padding and list-style. */
+.cv-coreui-tree :is(small, .small) {
+  font-size: 0.875rem;
+}
+
+.cv-coreui-tree-item {
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  column-gap: 0.25rem;
+  align-items: center;
+}
+
+.cv-coreui-tree-row {
+  min-block-size: 2rem;
+  padding: 0.25rem 0.5rem;
+}
+
+/* CoreUI's .btn and .btn-sm set the toggle's padding with one class each; two classes win whatever the order of the
+   stylesheets. */
+.cv-coreui-tree .cv-coreui-tree-toggle {
+  min-inline-size: 1.75rem;
+  min-block-size: 1.75rem;
+  padding: 0;
+}
+
+/* Link colour: the body colour, not the link colour (a tree of links in link colour reads as one blue block); the
+   current item (upstream sets aria-current with the tree:link-active key) keeps the key's primary-emphasis colour. The
+   hover tint is --cui-tertiary-bg, the hover background of CoreUI's list-group actions: the tree sits in a content
+   card, where the sidebar's own hover variables (dark sidebar colours) do not apply. */
+a.cv-coreui-tree-row:not([aria-current]) {
+  color: var(--cui-body-color);
+}
+
+a.cv-coreui-tree-row:not([aria-current]):hover {
+  background-color: var(--cui-tertiary-bg);
+}
+
+/* Tree badges stay on one line and keep their width (tracker N3): upstream's navigation.css sets white-space: normal on
+   them outside :where() (an attribute and a class selector, two classes' weight) and loads after this file, so in a narrow card a score broke over two lines. Three classes win. */
+.cv-coreui-tree .cv-coreui-tree-row .badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}

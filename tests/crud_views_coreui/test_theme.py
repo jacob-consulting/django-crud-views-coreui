@@ -345,9 +345,10 @@ class ThemeRenderingTests(TestCase):
         with open(finders.find("crud_views/js/adapters.js"), encoding="utf-8") as f:
             core = f.read()
         self.assertRegex(core, r'tab: \{\s*init\(el\) \{ component\(ns, "Tab"\)')
+        # #cv-config read as getAttribute("data-…") on main, as dataset.… since upstream's SonarQube clean-up (06.59)
+        self.assertRegex(core, r'"data-js-namespace"|\.dataset\.jsNamespace\b')
+        self.assertRegex(core, r'"data-tooltip-placements"|\.dataset\.tooltipPlacements\b')
         for needle in (
-            '"data-js-namespace"',
-            '"data-tooltip-placements"',
             "`data-${prefix}-placement`",
             "hide(el)",
             "dispose(el)",
@@ -617,6 +618,9 @@ class ThemeRenderingTests(TestCase):
                     "crud_views/snippets/form_frame.html",
                     "crud_views/table/bootstrap5.html",
                     "crud_views_coreui/page.html",
+                    # the theme's own experimental navigation sidebar menu, not an override (tracker N1)
+                    "crud_views_coreui/navigation/_menu_link.html",
+                    "crud_views_coreui/navigation/menu_sidebar.html",
                 ]
             ),
         )

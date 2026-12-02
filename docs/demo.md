@@ -36,7 +36,9 @@ The sign-in page has a button per demo account that fills the form.
 
 ## Pages
 
-The sidebar shows what the account may open.
+The sidebar shows what the account may open. It is declared once on django-crud-views' experimental navigation
+(`example/config/navigation.py`): every link is checked with the account's permissions, and the entry of the current
+page's section is marked (on an order under a customer, that is Customers).
 
 | Section | Page | URL | Features on show |
 |---|---|---|---|
@@ -46,8 +48,8 @@ The sidebar shows what the account may open.
 | | Subscriptions | `/subscriptions/` | nested and top-level lists, a custom form without an object |
 | Catalog | Products | `/product/` | polymorphic, card view plus a table, per-kind object detail |
 | | Categories | `/category/` | ordered (up/down) |
-| Roastery | Green lots | `/lot/` | object detail `accordion`, nested cupping sessions with a score formset |
-| | Roast batches | `/batch/` | M2M to orders, computed weight loss |
+| Roastery | Green lots | `/lot/` | object detail `accordion`, nested cupping sessions with a score formset, a lot navbar (details, cupping sessions, roast batches), the lot tree beside every lot page (experimental navigation) |
+| | Roast batches | `/batch/`, `/lot/<id>/lotbatch/` | two ViewSets on one model (flat and under their lot), M2M to orders, computed weight loss; the flat batch pages show their lot's tree too |
 | | Shipments | `/shipment/` | a `Resource` (no ORM) from a fake courier API |
 | Developer | Form showcase | `/showcase/` | every branch of the [crispy pack](crispy_coreui.md) on one form |
 | | How this is themed | `/theming/` | the theme's files and line counts, computed at render time |

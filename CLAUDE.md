@@ -15,12 +15,15 @@ under `src/` and a demo project under `example/`. Supported: Python 3.12-3.15 x 
   django-crispy-forms template pack `crispy_coreui` (`templates/crispy_coreui/` + `django_coreui.crispy`). Must not
   import django-crud-views (a test greps the package), although the distribution depends on it.
 - `src/crud_views_coreui/`: CoreUI theme for django-crud-views. Depends on `django_coreui`.
-- `example/`: the Acme Roasters demo: `config/` (settings, `icons.py` with `ACME_ICONS`, the "Show code" collector
-  `showcode.py`, tag libraries `showcode` and `acme_nav` registered in `TEMPLATES['OPTIONS']['libraries']` because
-  `config` is not an app, date formats in `config/formats/`), apps `dashboard`, `sales`, `catalog`, `roastery`,
-  `shipping` and `showcase` (the crispy pack coverage form). App code never imports `django_coreui` or
-  `crud_views_coreui` (the showcase imports the pack's layout objects on purpose); icon names are semantic strings
-  (`"customer"`), mapped to `cil-*` in `ACME_ICONS`.
+- `example/`: the Acme Roasters demo: `config/` (settings, `icons.py` with `ACME_ICONS`, the main menu `navigation.py`
+  on django-crud-views' experimental navigation (`crud_views_experimental`, `CRUD_VIEWS_NAVS`), the "Show code"
+  collector `showcode.py`, tag library `showcode` registered in `TEMPLATES['OPTIONS']['libraries']` because `config`
+  is not an app, date formats in `config/formats/`), apps `dashboard`, `sales`, `catalog`, `roastery` (lot NavBar,
+  roast batches flat and nested under their lot, the lot tree in `roastery/navigation.py`), `shipping` and `showcase`
+  (the crispy pack coverage form). App code never imports `django_coreui` or `crud_views_coreui` (the showcase imports
+  the pack's layout objects on purpose); icon names are semantic strings (`"customer"`), mapped to `cil-*` in
+  `ACME_ICONS`. The demo is kept in step with the Tabler theme's copy; what differs and why is in
+  `dev/acme_example_drift.md`.
 
 `../django-crud-views` and `../django-crud-views-extensions` are editable path sources (`[tool.uv.sources]`), because the
 theme tracks unreleased upstream features. Both checkouts are read-only for this repo: gaps are worked around here and
@@ -82,7 +85,10 @@ a card; the table override extends upstream's and wraps three blocks). Everythin
   (upstream #398, U4), so upstream's stock adapters use `window.coreui` and toolbar tooltips open below the buttons.
   The theme ships no script; the stock modal adapter follows the data prefix (upstream #403, U13),
 - assets: `crud_views_coreui.css` (sets upstream's and the typeahead's `--cv-*` tokens from `--cui-*`,
-  element-scoped, U5/U12, plus the theme's few rules).
+  element-scoped, U5/U12, plus the theme's few rules),
+- experimental navigation (`crud_views_experimental`, optional): `theme_button_classes()` registers the 18
+  `experimental-navigation-*` keys only when the app is installed; the tree keys carry `cv-coreui-tree*` classes styled
+  in the CSS (N2); `crud_views_coreui/navigation/menu_sidebar.html` renders a navigation as sidebar items (N1).
 
 Prefer solving theme problems through upstream hooks (class keys, blocks, settings) rather than new template overrides;
 copied templates drift from upstream silently.

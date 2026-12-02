@@ -124,6 +124,33 @@ registrations; revisit when a third theme exists or a registration bug appears.
 - Upstream, no theme change: django-crud-views PR #406 corrects the theme guide's "Authorized data in overridden
   templates", which still said the bulk toolbar renders destinations without access checks (stale after #399).
 
+## 2026-12-02: upstream `6a0fe2ab`, experimental navigation adopted
+
+Design and plan: `superpowers/specs|plans/2026-12-02-experimental-navigation*`. Tabler did the same on its branch
+`feature/experimental-navigation` (`6eca0a9`); the demo ports its example changes.
+
+- Link access (#407–#422, `check_link_access`, access-checked breadcrumb links) and bulk-toolbar access (#404): no
+  theme change. No overridden template changed upstream; all suites passed against the checkout before this work
+  (theme 148, example 265).
+- Experimental navigation (#423, #425, #428, #430): adopted. Theme: the 18 class keys (only with the app installed),
+  the tree CSS (N2, N3), the sidebar menu template (N1). Demo: main menu on `config/navigation.py` (`acme_nav.py` gone),
+  roast batches nested under their lot (`lotbatch`), the lot NavBar, the lot tree. Behaviour changes, as in Tabler:
+  nested order/subscription pages mark Customers; the users "new" page marks nothing; Sales/Customers shows for every
+  signed-in user (the Guardian list passes `check_link_access`, Tabler finding 45, upstream: expected).
+- Example drift against Tabler after the port: `dev/acme_example_drift.md`.
+- Browser pass (2026-12-02, headless Chromium 149 via Playwright 1.61; alex and kim, light and dark, 1280 and 375 px;
+  dashboard, nested order detail, lot detail, cupping session detail, nested and flat batch detail; 48 loads):
+
+  | Check | Result |
+  | --- | --- |
+  | every page 200, no sideways scroll (`scrollWidth === clientWidth`) | pass |
+  | sidebar: exactly one `a.nav-link.active` in the live DOM after CoreUI's navigation script (`/` on the dashboard, `/customer/` on the nested order, `/lot/` on lot, session and nested batch pages, `/batch/` on the flat batch page) | pass |
+  | tree on the four lot pages, current item = the page (flat batch page: flat batch link) | pass |
+  | current tree item contrast (`text-primary-emphasis` on `bg-primary-subtle`, sienna): light 10.9:1, dark 7.2:1 | pass |
+  | tree toggle: click closes, Enter reopens (`aria-expanded` true -> false -> true) | pass |
+  | 375 px: "This lot" card starts collapsed, the header toggle opens it | pass |
+  | score badges on one line in the col-lg-3 card | failed first (N3), pass after the N3 rule |
+
 ## Still open (2026-11-21, after PR #3)
 
 #398 (U4) is fixed upstream and adopted here (2026-11-22). Left, none of them blocking:
@@ -505,6 +532,58 @@ The gaps found in the AdminLTE tracker apply here as they are:
   product card's `card-footer` looked the same), so the order card keeps AdminLTE's rule-and-bold-total markup.
   Card-view submits ("Mark roasted", "Cancel orders" from `/orders/card/`) were not run in the browser pass; the
   checkbox-to-form binding there is covered by `test_bulk_checkboxes_point_at_the_toolbar_form`.
+
+## Experimental navigation (2026-12-02, upstream `6a0fe2ab`)
+
+django-crud-views' optional app `crud_views_experimental` (#423, #425; tree defaults in `:where()` since #430). The
+theme registers CoreUI values for its 18 class keys only when the app is installed
+(`crud_views_coreui.buttons.theme_button_classes`). Its sister findings are in the Tabler repo's
+`dev/crud_views_upstream_findings_roastery.md` (42-50) and are referenced, not repeated.
+
+## N1. Stock `navbar.html` brings its own `<nav><ul>`
+
+- Status: anticipated upstream as Tabler finding 44 (deferred by upstream, 2026-12-02); theme template · Severity:
+  annoyance · Tabler finding 44
+- Where: `crud_views_experimental/templates/crud_views_experimental/navigation/navbar.html` renders a complete
+  `<nav><ul class="{top:list}">`. CoreUI's shell already owns the list (`ul.sidebar-nav` in
+  `django_coreui/includes/sidebar.html`, filled by `includes/nav_menu.html`), so the stock template would nest a
+  second list, and it renders groups as dropdowns, which the sidebar does not use.
+- Theme: a new (not overriding) template `crud_views_coreui/navigation/menu_sidebar.html` (+ `_menu_link.html`)
+  renders a resolved navigation's `nodes` as `<li>` items: a top-level link is a `nav-item`, a group a `nav-title`
+  followed by its children; `active` on the `nav-link` for `active`, `active_ancestor` or `current_page`;
+  `aria-current="page"` for the current page, `aria-current="true"` plus upstream's hidden "Current item" / "Current
+  section" text for an active entry that is not the page; the hidden "Current section" text on the group title too. A
+  node without a URL below the first level (a nested group) renders nothing, never a dead link. Projects
+  select it with `{% render_navigation main template="crud_views_coreui/navigation/menu_sidebar.html" %}`. Limits:
+  a group's own URL is not rendered; one level of children.
+
+## N2. Tree visual defaults are sized for a full-width Bootstrap page
+
+- Status: fixed upstream as far as a theme needs (#430, `6a0fe2ab`: visual defaults in `:where()`, group underline
+  moved into the `tree:group` key); the theme sizes the tree with its own classes · Severity: cosmetic · Tabler
+  findings 42, 50
+- Where: `crud_views_experimental/static/crud_views_experimental/navigation/navigation.css` (2.5rem disclosure column
+  and rows, `.5rem 1rem` link padding, 1rem text).
+- Theme: the `tree:*` keys add `cv-coreui-tree`, `cv-coreui-tree-list`, `cv-coreui-tree-item`, `cv-coreui-tree-row`
+  and `cv-coreui-tree-toggle`; `crud_views_coreui.css` styles only those (no upstream DOM path): `.875rem` text, rows
+  of at least 2rem, a 1.75rem toggle column, body-colour links with a `--cui-tertiary-bg` hover tint (CoreUI's
+  list-group action hover; the sidebar's hover variables are for its dark background). Upstream's small-text size is
+  a `:where()` default as well, so CoreUI's `.small` (`.875em`, 12.25px inside the tree) beats it; one rule restores
+  `.875rem` (Tabler finding 50, same cause). The nested indent needs no rule here, unlike Tabler: CoreUI's
+  `.list-unstyled` resets only padding, so upstream's `margin-inline-start` survives (browser-checked 2026-12-02: 16px
+  with and without a theme rule).
+
+## N3. Tree badges wrap: `white-space: normal` outside `:where()`
+
+- Status: confirmed (browser pass 2026-12-02), not filed · Severity: cosmetic
+- Where: `crud_views_experimental/static/crud_views_experimental/navigation/navigation.css:20-21`,
+  `[data-cv-experimental-navigation="tree"] :is(a, button, .dropdown-header, .badge) { white-space: normal; }`. #430
+  moved the visual defaults into `:where()`, but not this rule, so it outranks a theme's one-class `.badge`
+  (`white-space: nowrap` in CoreUI) and loads after the theme CSS. In the demo's `col-lg-3` lot card a session score
+  broke as "89.3 / 8".
+- Theme: `.cv-coreui-tree .cv-coreui-tree-row .badge { white-space: nowrap; flex-shrink: 0; }` (three classes).
+- Upstream ask: put the rule in `:where()` as well, or drop `.badge` from it (wrapping long link text is the point;
+  badges are short by design). Worth checking in the Tabler theme too.
 
 ## Theme layout overrides (not upstream gaps)
 
