@@ -190,3 +190,10 @@ class TestSidebarMenu:
         html = self.render()
         for absent in ("<nav", "<ul", "data-bs-", "dropdown"):
             assert absent not in html, absent
+
+
+def test_tree_badges_keep_one_line():
+    # Upstream's navigation.css sets white-space: normal on tree badges with specificity (0,2,0) outside :where(), and
+    # loads after the theme CSS, so a narrow tree card broke "89.38" over two lines (tracker N3). Three classes win.
+    rule = css_rule(CSS.read_text(), ".cv-coreui-tree .cv-coreui-tree-row .badge")
+    assert "white-space: nowrap" in rule and "flex-shrink: 0" in rule

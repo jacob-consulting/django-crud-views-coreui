@@ -133,11 +133,23 @@ Design and plan: `superpowers/specs|plans/2026-12-02-experimental-navigation*`. 
   theme change. No overridden template changed upstream; all suites passed against the checkout before this work
   (theme 148, example 265).
 - Experimental navigation (#423, #425, #428, #430): adopted. Theme: the 18 class keys (only with the app installed),
-  the tree CSS (N2), the sidebar menu template (N1). Demo: main menu on `config/navigation.py` (`acme_nav.py` gone),
+  the tree CSS (N2, N3), the sidebar menu template (N1). Demo: main menu on `config/navigation.py` (`acme_nav.py` gone),
   roast batches nested under their lot (`lotbatch`), the lot NavBar, the lot tree. Behaviour changes, as in Tabler:
   nested order/subscription pages mark Customers; the users "new" page marks nothing; Sales/Customers shows for every
   signed-in user (the Guardian list passes `check_link_access`, Tabler finding 45, upstream: expected).
 - Example drift against Tabler after the port: `dev/acme_example_drift.md`.
+- Browser pass (2026-12-02, headless Chromium 149 via Playwright 1.61; alex and kim, light and dark, 1280 and 375 px;
+  dashboard, nested order detail, lot detail, cupping session detail, nested and flat batch detail; 48 loads):
+
+  | Check | Result |
+  | --- | --- |
+  | every page 200, no sideways scroll (`scrollWidth === clientWidth`) | pass |
+  | sidebar: exactly one `a.nav-link.active` in the live DOM after CoreUI's navigation script (`/` on the dashboard, `/customer/` on the nested order, `/lot/` on lot, session and nested batch pages, `/batch/` on the flat batch page) | pass |
+  | tree on the four lot pages, current item = the page (flat batch page: flat batch link) | pass |
+  | current tree item contrast (`text-primary-emphasis` on `bg-primary-subtle`, sienna): light 10.9:1, dark 7.2:1 | pass |
+  | tree toggle: click closes, Enter reopens (`aria-expanded` true -> false -> true) | pass |
+  | 375 px: "This lot" card starts collapsed, the header toggle opens it | pass |
+  | score badges on one line in the col-lg-3 card | failed first (N3), pass after the N3 rule |
 
 ## Still open (2026-11-21, after PR #3)
 
@@ -555,6 +567,18 @@ theme registers CoreUI values for its 18 class keys only when the app is install
   of at least 2rem, a 1.75rem toggle column, body-colour links with a hover tint. Because upstream's small-text size
   and nested indent are `:where()` defaults as well, CoreUI's `.small` and `.list-unstyled` beat them; two rules
   restore them (Tabler finding 50, same cause).
+
+## N3. Tree badges wrap: `white-space: normal` outside `:where()`
+
+- Status: confirmed (browser pass 2026-12-02), not filed · Severity: cosmetic
+- Where: `crud_views_experimental/static/crud_views_experimental/navigation/navigation.css:20-21`,
+  `[data-cv-experimental-navigation="tree"] :is(a, button, .dropdown-header, .badge) { white-space: normal; }`. #430
+  moved the visual defaults into `:where()`, but not this rule, so it outranks a theme's one-class `.badge`
+  (`white-space: nowrap` in CoreUI) and loads after the theme CSS. In the demo's `col-lg-3` lot card a session score
+  broke as "89.3 / 8".
+- Theme: `.cv-coreui-tree .cv-coreui-tree-row .badge { white-space: nowrap; flex-shrink: 0; }` (three classes).
+- Upstream ask: put the rule in `:where()` as well, or drop `.badge` from it (wrapping long link text is the point;
+  badges are short by design). Worth checking in the Tabler theme too.
 
 ## Theme layout overrides (not upstream gaps)
 

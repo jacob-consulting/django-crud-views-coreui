@@ -146,3 +146,10 @@ a.cv-coreui-tree-row:not([aria-current]) {
 a.cv-coreui-tree-row:not([aria-current]):hover {
   background-color: var(--cui-tertiary-bg);
 }
+
+/* Tree badges stay on one line and keep their width (tracker N3): upstream's navigation.css sets white-space: normal on
+   them outside :where() (an attribute and a class selector, two classes' weight) and loads after this file, so in a narrow card a score broke over two lines. Three classes win. */
+.cv-coreui-tree .cv-coreui-tree-row .badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
