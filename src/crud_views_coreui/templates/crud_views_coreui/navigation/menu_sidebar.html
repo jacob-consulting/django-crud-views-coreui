@@ -1,0 +1,4 @@
+{% load crud_views i18n %}{% autoescape on %}{# Items only (no <nav>/<ul>): the shell owns ul.sidebar-nav, and upstream's navbar.html brings its own list (tracker N1). A top-level link is a nav-item; a group is a CoreUI nav-title followed by its children. CoreUI marks the link, not the item, as active. Limits: a group's own url is not rendered and only one level of children is rendered; deeper children are dropped. #}
+{% for group in nodes %}{% if group.children %}
+<li class="nav-title">{{ group.label }}{% if group.active or group.active_ancestor %}<span class="{% cv_button_class 'context' 'hidden-label' %}"> {% translate 'Current section' %}</span>{% endif %}</li>
+{% for node in group.children %}{% include "crud_views_coreui/navigation/_menu_link.html" %}{% endfor %}{% else %}{% with node=group %}{% include "crud_views_coreui/navigation/_menu_link.html" %}{% endwith %}{% endif %}{% endfor %}{% endautoescape %}

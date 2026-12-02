@@ -513,6 +513,21 @@ theme registers CoreUI values for its 18 class keys only when the app is install
 (`crud_views_coreui.buttons.theme_button_classes`). Its sister findings are in the Tabler repo's
 `dev/crud_views_upstream_findings_roastery.md` (42-50) and are referenced, not repeated.
 
+## N1. Stock `navbar.html` brings its own `<nav><ul>`
+
+- Status: anticipated upstream as Tabler finding 44 (deferred by upstream, 2026-12-02); theme template · Severity:
+  annoyance · Tabler finding 44
+- Where: `crud_views_experimental/templates/crud_views_experimental/navigation/navbar.html` renders a complete
+  `<nav><ul class="{top:list}">`. CoreUI's shell already owns the list (`ul.sidebar-nav` in
+  `django_coreui/includes/sidebar.html`, filled by `includes/nav_menu.html`), so the stock template would nest a
+  second list, and it renders groups as dropdowns, which the sidebar does not use.
+- Theme: a new (not overriding) template `crud_views_coreui/navigation/menu_sidebar.html` (+ `_menu_link.html`)
+  renders a resolved navigation's `nodes` as `<li>` items: a top-level link is a `nav-item`, a group a `nav-title`
+  followed by its children; `active` on the `nav-link` for `active`, `active_ancestor` or `current_page`;
+  `aria-current="page"` for the current page; upstream's hidden "Current section" text on the group title. Projects
+  select it with `{% render_navigation main template="crud_views_coreui/navigation/menu_sidebar.html" %}`. Limits:
+  a group's own URL is not rendered; one level of children.
+
 ## N2. Tree visual defaults are sized for a full-width Bootstrap page
 
 - Status: fixed upstream as far as a theme needs (#430, `6a0fe2ab`: visual defaults in `:where()`, group underline

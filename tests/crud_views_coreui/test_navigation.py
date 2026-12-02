@@ -13,7 +13,6 @@ from django.core.management import call_command
 from django.test import RequestFactory
 
 import crud_views_coreui
-
 from crud_views_coreui.buttons import COREUI_BUTTON_CLASSES, theme_button_classes
 
 PREFIX = "experimental-navigation-"
@@ -133,3 +132,61 @@ def test_tree_css_tells_the_current_item_by_aria_current():
     css = CSS.read_text()
     assert "var(--cui-body-color)" in css_rule(css, "a.cv-coreui-tree-row:not([aria-current])")
     css_rule(css, "a.cv-coreui-tree-row:not([aria-current]):hover")
+
+
+class TestSidebarMenu:
+    """crud_views_coreui/navigation/menu_sidebar.html: <li> items for the shell's ul.sidebar-nav."""
+
+    def render(self, path="/b/", items=None):
+        navigation = Navigation(
+            items=items
+            or [
+                NavNode(id="home", label="Home", url="/", icon="coreui:cil-speedometer"),
+                NavNode(
+                    id="s",
+                    label="Sales",
+                    children=[
+                        NavNode(id="a", label="A", url="/a/", icon="coreui:cil-people"),
+                        NavNode(id="b", label="B", url="/b/", icon="coreui:cil-cart"),
+                    ],
+                ),
+                NavNode(id="one", label="Dev", children=[NavNode(id="t", label="Theming", url="/t/")]),
+            ],
+        )
+        result = navigation.resolve(NavigationContext(request=anonymous_request(path)))
+        return result.render(template="crud_views_coreui/navigation/menu_sidebar.html")
+
+    def test_top_level_link_is_a_nav_item(self):
+        html = self.render()
+        assert html.strip().startswith("<li")
+        assert re.search(
+            r'<li class="nav-item">\s*<a class="nav-link" href="/">\s*<svg [^>]*class="icon nav-icon"[^>]*>.*?</svg>'
+            r"\s*Home\s*</a>",
+            html,
+            re.S,
+        )
+
+    def test_group_is_a_nav_title(self):
+        html = self.render()
+        assert re.search(
+            r'<li class="nav-title">Sales[^<]*(?:<span[^>]*>[^<]*</span>)?</li>\s*<li class="nav-item">', html
+        )
+        # a group with one entry keeps its title
+        assert '<li class="nav-title">Dev</li>' in html
+        assert '<a class="nav-link" href="/t/">' in html
+
+    def test_current_page_is_active_with_aria_current(self):
+        html = self.render()
+        assert '<a class="nav-link active" href="/b/" aria-current="page">' in html
+        assert '<a class="nav-link" href="/a/">' in html
+
+    def test_section_holding_the_current_page_says_so(self):
+        html = self.render()
+        hidden = get_button_classes()["context:hidden-label"]
+        assert f'<li class="nav-title">Sales<span class="{hidden}"> Current section</span></li>' in html
+        assert '<li class="nav-title">Dev</li>' in html
+
+    def test_no_nav_or_ul_and_no_data_bs(self):
+        html = self.render()
+        for absent in ("<nav", "<ul", "data-bs-", "dropdown"):
+            assert absent not in html, absent

@@ -617,6 +617,9 @@ class ThemeRenderingTests(TestCase):
                     "crud_views/snippets/form_frame.html",
                     "crud_views/table/bootstrap5.html",
                     "crud_views_coreui/page.html",
+                    # the theme's own experimental navigation sidebar menu, not an override (tracker N1)
+                    "crud_views_coreui/navigation/_menu_link.html",
+                    "crud_views_coreui/navigation/menu_sidebar.html",
                 ]
             ),
         )
