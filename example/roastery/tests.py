@@ -10,6 +10,7 @@ from django.test import TestCase
 from django.urls import reverse
 from sales.models import OrderState
 from sales.seed import seed as seed_sales
+from sales.tests.test_navbar import active, navbar
 
 from .models import CuppingScore, CuppingSession, GreenLot, RoastBatch
 from .seed import seed as seed_roastery
@@ -345,3 +346,120 @@ class BatchStockTests(RoasteryTestCase):
         for lot in GreenLot.objects.exclude(pk=self.lot.pk):
             self.assertGreaterEqual(lot.kg_on_hand, 0, lot)
             self.assertLessEqual(lot.kg_on_hand, lot.kg_purchased, lot)
+
+
+class NestedBatchTests(RoasteryTestCase):
+    """``lotbatch``: the roast batches of one lot, nested under it (the flat ``batch`` ViewSet stays)."""
+
+    def data(self, **extra):
+        return {
+            "roasted_on": "2026-11-04",
+            "profile": "light",
+            "green_kg": "12.0",
+            "roasted_kg": "10.2",
+            "roaster": str(self.users["kim"].pk),
+            **extra,
+        }
+
+    def lot_with_batches(self):
+        return RoastBatch.objects.values_list("lot", flat=True).first()
+
+    def test_nested_list_shows_only_this_lots_batches(self):
+        self.login()
+        lot = GreenLot.objects.get(pk=self.lot_with_batches())
+        expected = set(lot.batches.values_list("pk", flat=True))
+        self.assertTrue(expected)
+        self.assertLess(len(expected), RoastBatch.objects.count())
+        response = self.client.get(reverse("lotbatch-list", kwargs={"lot_pk": lot.pk}))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual({row.record.pk for row in response.context["table"].rows}, expected)
+
+    def test_nested_create_takes_the_lot_from_the_url(self):
+        self.login()
+        response = self.client.post(reverse("lotbatch-create", kwargs={"lot_pk": self.lot.pk}), self.data())
+        self.assertEqual(response.status_code, 302)
+        batch = RoastBatch.objects.latest("pk")
+        self.assertEqual(batch.lot, self.lot)
+        self.lot.refresh_from_db()
+        self.assertEqual(self.lot.kg_on_hand, Decimal("588.0"))
+
+    def test_nested_create_beyond_stock(self):
+        self.login()
+        green = str(self.lot.kg_on_hand + 1)
+        response = self.client.post(
+            reverse("lotbatch-create", kwargs={"lot_pk": self.lot.pk}), self.data(green_kg=green, roasted_kg="500")
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("has only", " ".join(response.context["form"].errors["green_kg"]))
+
+    def test_nested_and_flat_detail_show_the_same_batch(self):
+        self.login()
+        batch = RoastBatch.objects.first()
+        self.assertEqual(self.client.get(reverse("batch-detail", kwargs={"pk": batch.pk})).status_code, 200)
+        url = reverse("lotbatch-detail", kwargs={"lot_pk": batch.lot_id, "pk": batch.pk})
+        self.assertEqual(self.client.get(url).status_code, 200)
+
+    def test_wrong_lot_is_404(self):
+        self.login()
+        batch = RoastBatch.objects.first()
+        other = GreenLot.objects.exclude(pk=batch.lot_id).first()
+        url = reverse("lotbatch-detail", kwargs={"lot_pk": other.pk, "pk": batch.pk})
+        self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_sam_cannot_create_nested(self):
+        self.login("sam")
+        response = self.client.get(reverse("lotbatch-create", kwargs={"lot_pk": self.lot.pk}))
+        self.assertEqual(response.status_code, 403)
+
+
+class LotNavbarTests(RoasteryTestCase):
+    """The lot's object navbar: its sections on the lot and on every page nested under it."""
+
+    LABELS = ["Details", "Cupping sessions", "Roast batches"]
+
+    def bar(self, name, **kwargs):
+        self.login()
+        response = self.client.get(reverse(name, kwargs=kwargs))
+        self.assertEqual(response.status_code, 200, name)
+        return navbar(response)
+
+    def test_lot_pages_have_the_bar(self):
+        for name, current in (("lot-detail", ["Details"]), ("lot-update", [])):
+            bar = self.bar(name, pk=self.lot.pk)
+            self.assertEqual([text for text, _href, _active in bar["items"]], self.LABELS, name)
+            self.assertEqual(active(bar), current, name)
+
+    def test_nested_pages_mark_their_section(self):
+        session = CuppingSession.objects.create(lot=self.lot, held_on=date(2026, 11, 4))
+        batch = RoastBatch.objects.create(
+            lot=self.lot,
+            roasted_on=date(2026, 11, 4),
+            profile="light",
+            green_kg=Decimal("10"),
+            roasted_kg=Decimal("8.5"),
+            roaster=self.users["kim"],
+        )
+        pages = [
+            ("cupping-list", {}, "Cupping sessions"),
+            ("cupping-detail", {"pk": session.pk}, "Cupping sessions"),
+            ("lotbatch-list", {}, "Roast batches"),
+            ("lotbatch-detail", {"pk": batch.pk}, "Roast batches"),
+            ("lotbatch-update", {"pk": batch.pk}, "Roast batches"),
+        ]
+        for name, extra, section in pages:
+            bar = self.bar(name, lot_pk=self.lot.pk, **extra)
+            self.assertEqual(active(bar), [section], name)
+
+    def test_flat_batch_pages_have_no_bar(self):
+        batch = RoastBatch.objects.first()
+        self.assertIsNone(self.bar("batch-list"))
+        self.assertIsNone(self.bar("batch-detail", pk=batch.pk))
+
+    def test_sessions_button_is_gone(self):
+        self.login()
+        html = self.client.get(reverse("lot-detail", kwargs={"pk": self.lot.pk})).content.decode()
+        self.assertNotIn('cv-key="sessions"', html)
+        # a ChildContextButton takes its key from the child's list view, so the old button was `cv-key="list"`
+        cupping = reverse("cupping-list", kwargs={"lot_pk": self.lot.pk})
+        buttons = re.findall(rf'<a href="{re.escape(cupping)}"[^>]*cv-key="[^"]*"', html)
+        self.assertEqual(buttons, [])
