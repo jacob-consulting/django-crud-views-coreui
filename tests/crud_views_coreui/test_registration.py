@@ -20,10 +20,29 @@ STATIC = Path(crud_views_coreui.__file__).parent / "static" / "crud_views_coreui
 UPSTREAM_CSS = Path(crud_views.__file__).parent / "static" / "crud_views" / "css"
 
 # Frozen copy of crud_views_tabler.buttons.TABLER_BUTTON_CLASSES' keys (tabler-test 7165eaf, plus the eight bulk
-# variant keys of upstream #400, Tabler branch feature/bulk-variants). The CoreUI theme covers
+# variant keys of upstream #400, Tabler branch feature/bulk-variants, plus the 18 experimental navigation keys, Tabler
+# branch feature/experimental-navigation 6eca0a9). The CoreUI theme covers
 # exactly the keys the Tabler theme covers; when Tabler gains a key, add it here and in COREUI_BUTTON_CLASSES.
 TABLER_BUTTON_KEYS = frozenset(
     {
+        "experimental-navigation-top:wrapper",
+        "experimental-navigation-top:list",
+        "experimental-navigation-top:item",
+        "experimental-navigation-top:link",
+        "experimental-navigation-top:dropdown-link",
+        "experimental-navigation-top:link-active",
+        "experimental-navigation-top:link-section",
+        "experimental-navigation-top:toggle",
+        "experimental-navigation-top:group",
+        "experimental-navigation-top:dropdown",
+        "experimental-navigation-tree:wrapper",
+        "experimental-navigation-tree:list",
+        "experimental-navigation-tree:item",
+        "experimental-navigation-tree:link",
+        "experimental-navigation-tree:link-active",
+        "experimental-navigation-tree:link-section",
+        "experimental-navigation-tree:toggle",
+        "experimental-navigation-tree:group",
         "alert:close",
         "alert:dismissible",
         "bulk:danger",
