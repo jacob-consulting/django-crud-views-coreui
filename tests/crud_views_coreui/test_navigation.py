@@ -121,7 +121,8 @@ def test_tree_css_styles_theme_classes():
     css = CSS.read_text()
     assert "font-size: 0.875rem" in css_rule(css, ".cv-coreui-tree")
     assert "font-size: 0.875rem" in css_rule(css, ".cv-coreui-tree :is(small, .small)")
-    assert "margin-inline-start: 1rem" in css_rule(css, ".cv-coreui-tree-list .cv-coreui-tree-list")
+    # the nested indent stays upstream's: CoreUI's .list-unstyled does not touch margins (browser-checked 2026-12-02)
+    assert ".cv-coreui-tree-list .cv-coreui-tree-list" not in css
     assert "grid-template-columns: 1.75rem minmax(0, 1fr)" in css_rule(css, ".cv-coreui-tree-item")
     assert "min-block-size: 2rem" in css_rule(css, ".cv-coreui-tree-row")
     toggle = css_rule(css, ".cv-coreui-tree .cv-coreui-tree-toggle")

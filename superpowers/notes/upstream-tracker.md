@@ -566,9 +566,12 @@ theme registers CoreUI values for its 18 class keys only when the app is install
   and rows, `.5rem 1rem` link padding, 1rem text).
 - Theme: the `tree:*` keys add `cv-coreui-tree`, `cv-coreui-tree-list`, `cv-coreui-tree-item`, `cv-coreui-tree-row`
   and `cv-coreui-tree-toggle`; `crud_views_coreui.css` styles only those (no upstream DOM path): `.875rem` text, rows
-  of at least 2rem, a 1.75rem toggle column, body-colour links with a hover tint. Because upstream's small-text size
-  and nested indent are `:where()` defaults as well, CoreUI's `.small` and `.list-unstyled` beat them; two rules
-  restore them (Tabler finding 50, same cause).
+  of at least 2rem, a 1.75rem toggle column, body-colour links with a `--cui-tertiary-bg` hover tint (CoreUI's
+  list-group action hover; the sidebar's hover variables are for its dark background). Upstream's small-text size is
+  a `:where()` default as well, so CoreUI's `.small` (`.875em`, 12.25px inside the tree) beats it; one rule restores
+  `.875rem` (Tabler finding 50, same cause). The nested indent needs no rule here, unlike Tabler: CoreUI's
+  `.list-unstyled` resets only padding, so upstream's `margin-inline-start` survives (browser-checked 2026-12-02: 16px
+  with and without a theme rule).
 
 ## N3. Tree badges wrap: `white-space: normal` outside `:where()`
 

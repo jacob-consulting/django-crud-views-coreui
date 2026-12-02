@@ -106,7 +106,8 @@ code to **drift as little as possible** from Tabler's; every drift that must sta
 **CSS** (`crud_views_coreui.css`), only on the `cv-coreui-tree*` classes (no upstream DOM path, no `nav` prefix):
 `.875rem` text; restore small-text size and nested indent that `.small`/`.list-unstyled` would otherwise beat
 (Tabler finding 50 has the same cause); item grid gutter and gap; row minimum height and padding; toggle target size;
-link colour from `--cui-body-color`, hover tint from CoreUI's nav hover variable, current item colour readable in
+link colour from `--cui-body-color`, hover tint from CoreUI's nav hover variable (built: `--cui-tertiary-bg`, the list-group action hover, because the
+sidebar's nav hover variables are for its dark background and the tree sits in a content card), current item colour readable in
 dark mode. Numbers start from Tabler's and are adjusted for CoreUI. Each rule gets a tracker entry.
 
 **Sidebar menu template** (new, not an override): `crud_views_coreui/navigation/menu_sidebar.html`, items only (the

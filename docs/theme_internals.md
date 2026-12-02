@@ -249,7 +249,7 @@ its templates:
   `navbar.html`.
 - **Tree CSS.** The `tree:*` keys add the theme's `cv-coreui-tree`, `cv-coreui-tree-list`, `cv-coreui-tree-item`,
   `cv-coreui-tree-row` and `cv-coreui-tree-toggle` classes, which `crud_views_coreui.css` sizes for a narrow card:
-  `.875rem` text, rows of at least 2rem, a 1.75rem toggle column, body-colour links with a hover tint, the current
+  `.875rem` text, rows of at least 2rem, a 1.75rem toggle column, body-colour links with a `--cui-tertiary-bg` hover tint (as CoreUI's list-group actions), the current
   item on `bg-primary-subtle text-primary-emphasis`. Upstream keeps its visual defaults in `:where()` (#430), so these
   win whatever the stylesheet order. Group headings have no underline.
 - **Sidebar menu.** `crud_views_coreui/navigation/menu_sidebar.html` renders a resolved navigation as `<li>` items for
@@ -258,7 +258,7 @@ its templates:
   `aria-current="true"` and a hidden "Current section" text, as upstream's stock templates). Upstream's stock
   `navbar.html` cannot be used there: it brings its own `<nav><ul>`. A group's own URL is not rendered, and only one
   level of children is.
-- **JavaScript.** Upstream's `tree.js` reads the JS namespace and data prefix from `#cv-config` and toggles through
+- **JavaScript.** Upstream's `tree.js` reads the JS namespace from `#cv-config` and toggles through
   the stock collapse adapter, so it works with the registered `coreui` namespace. The theme ships no script.
 
 ### Using it with CoreUI

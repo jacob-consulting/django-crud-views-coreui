@@ -107,14 +107,11 @@
   font-size: 0.875rem;
 }
 
-/* Upstream's small-text size and nested indent are :where() defaults too, so CoreUI's .small (.875em, relative) and
-   .list-unstyled (padding-left: 0) beat them: restore both. */
+/* Upstream's small-text size is a :where() default too, so CoreUI's .small (.875em, relative to the tree's .875rem:
+   12.25px) beats it: restore .875rem. Upstream's nested indent (margin-inline-start on the panel) needs no rule:
+   CoreUI's .list-unstyled resets only padding and list-style. */
 .cv-coreui-tree :is(small, .small) {
   font-size: 0.875rem;
-}
-
-.cv-coreui-tree-list .cv-coreui-tree-list {
-  margin-inline-start: 1rem;
 }
 
 .cv-coreui-tree-item {
@@ -137,8 +134,9 @@
 }
 
 /* Link colour: the body colour, not the link colour (a tree of links in link colour reads as one blue block); the
-   current item (upstream sets aria-current with the tree:link-active key) keeps the key's primary-emphasis colour. A
-   hover tint as CoreUI's list groups. */
+   current item (upstream sets aria-current with the tree:link-active key) keeps the key's primary-emphasis colour. The
+   hover tint is --cui-tertiary-bg, the hover background of CoreUI's list-group actions: the tree sits in a content
+   card, where the sidebar's own hover variables (dark sidebar colours) do not apply. */
 a.cv-coreui-tree-row:not([aria-current]) {
   color: var(--cui-body-color);
 }
