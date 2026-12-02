@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     # The CoreUI theme overrides two crud_views templates (form frame, table), so it must come before crud_views.
     "crud_views_coreui",
     "crud_views.apps.CrudViewsConfig",
+    "crud_views_experimental",
     "crud_views_object_detail",
     "crud_views_workflow.apps.CrudViewsWorkflowConfig",
     "crud_views_polymorphic.apps.CrudViewsPolymorphicConfig",
@@ -91,8 +92,8 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
             ],
-            # config/ is not an app, so its tag libraries ("Show code" panel, navigation) are registered by hand
-            "libraries": {"showcode": "config.templatetags.showcode", "acme_nav": "config.templatetags.acme_nav"},
+            # config/ is not an app, so its tag libraries ("Show code" panel) are registered by hand
+            "libraries": {"showcode": "config.templatetags.showcode"},
         },
     },
 ]
@@ -181,6 +182,8 @@ MAILERS = {
 CRISPY_ALLOWED_TEMPLATE_PACKS = ("crispy_coreui",)
 CRISPY_TEMPLATE_PACK = "crispy_coreui"
 CRUD_VIEWS_EXTENDS = "project/crud_views.html"
+# The main menu (sidebar), declared in config/navigation.py
+CRUD_VIEWS_NAVS = {"main": "config.navigation.main"}
 COREUI = {"edition": "free"}
 # Semantic icon names (config/icons.py): crud_views maps them to the coreui library, templates alias them.
 CRUD_VIEWS_ICONS = {key: f"coreui:{name}" for key, name in ACME_ICONS.items()}
