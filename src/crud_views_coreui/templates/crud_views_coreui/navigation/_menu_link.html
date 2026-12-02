@@ -1,5 +1,5 @@
-{% load crud_views %}<li class="nav-item">
-  <a class="nav-link{% if node.active or node.active_ancestor or node.current_page %} active{% endif %}" href="{{ node.url }}"{% if node.current_page %} aria-current="page"{% endif %}>
-    {% if node.icon %}{% cv_icon node.icon "nav-icon" %}{% endif %} {{ node.label }}
+{% load crud_views i18n %}{# A node without a URL (a group below the first level) renders nothing: only one level of children is shown. Current-state text as upstream's stock navbar.html. #}{% if node.url %}<li class="nav-item">
+  <a class="nav-link{% if node.active or node.active_ancestor or node.current_page %} active{% endif %}" href="{{ node.url }}"{% if node.current_page %} aria-current="page"{% elif node.active or node.active_ancestor %} aria-current="true"{% endif %}>
+    {% if node.icon %}{% cv_icon node.icon "nav-icon" %}{% endif %} {{ node.label }}{% if not node.current_page %}{% if node.active %}<span class="{% cv_button_class 'context' 'hidden-label' %}"> {% translate 'Current item' %}</span>{% elif node.active_ancestor %}<span class="{% cv_button_class 'context' 'hidden-label' %}"> {% translate 'Current section' %}</span>{% endif %}{% endif %}
   </a>
-</li>
+</li>{% endif %}

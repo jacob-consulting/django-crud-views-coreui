@@ -254,7 +254,8 @@ its templates:
   win whatever the stylesheet order. Group headings have no underline.
 - **Sidebar menu.** `crud_views_coreui/navigation/menu_sidebar.html` renders a resolved navigation as `<li>` items for
   the shell's `ul.sidebar-nav`: a top-level link is a `nav-item`, a group a `nav-title` followed by its children, the
-  link of the current page or section is `active` (the current page also `aria-current="page"`). Upstream's stock
+  link of the current page or section is `active` (the current page also `aria-current="page"`; a section's entry
+  `aria-current="true"` and a hidden "Current section" text, as upstream's stock templates). Upstream's stock
   `navbar.html` cannot be used there: it brings its own `<nav><ul>`. A group's own URL is not rendered, and only one
   level of children is.
 - **JavaScript.** Upstream's `tree.js` reads the JS namespace and data prefix from `#cv-config` and toggles through

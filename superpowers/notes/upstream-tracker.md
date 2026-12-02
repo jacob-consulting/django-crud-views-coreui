@@ -551,7 +551,9 @@ theme registers CoreUI values for its 18 class keys only when the app is install
 - Theme: a new (not overriding) template `crud_views_coreui/navigation/menu_sidebar.html` (+ `_menu_link.html`)
   renders a resolved navigation's `nodes` as `<li>` items: a top-level link is a `nav-item`, a group a `nav-title`
   followed by its children; `active` on the `nav-link` for `active`, `active_ancestor` or `current_page`;
-  `aria-current="page"` for the current page; upstream's hidden "Current section" text on the group title. Projects
+  `aria-current="page"` for the current page, `aria-current="true"` plus upstream's hidden "Current item" / "Current
+  section" text for an active entry that is not the page; the hidden "Current section" text on the group title too. A
+  node without a URL below the first level (a nested group) renders nothing, never a dead link. Projects
   select it with `{% render_navigation main template="crud_views_coreui/navigation/menu_sidebar.html" %}`. Limits:
   a group's own URL is not rendered; one level of children.
 

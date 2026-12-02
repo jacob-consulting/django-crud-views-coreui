@@ -197,3 +197,38 @@ def test_tree_badges_keep_one_line():
     # loads after the theme CSS, so a narrow tree card broke "89.38" over two lines (tracker N3). Three classes win.
     rule = css_rule(CSS.read_text(), ".cv-coreui-tree .cv-coreui-tree-row .badge")
     assert "white-space: nowrap" in rule and "flex-shrink: 0" in rule
+
+
+def test_sidebar_drops_a_nested_group_instead_of_a_dead_link():
+    # Only one level of children is rendered; a group inside a group has no URL and must not become href="None".
+    html = TestSidebarMenu().render(
+        items=[
+            NavNode(
+                id="g",
+                label="Group",
+                children=[
+                    NavNode(id="a", label="A", url="/a/"),
+                    NavNode(id="sub", label="Sub", children=[NavNode(id="deep", label="Deep", url="/deep/")]),
+                ],
+            )
+        ]
+    )
+    assert 'href="None"' not in html
+    assert ">Sub<" not in html and "Sub</a>" not in html
+    assert '<a class="nav-link" href="/a/">' in html
+
+
+def test_sidebar_link_of_the_current_section_tells_screen_readers():
+    # As upstream's stock templates: an active entry that is not the page itself carries aria-current="true" and a
+    # hidden "Current section" text.
+    from types import SimpleNamespace
+
+    from django.template.loader import render_to_string
+
+    hidden = get_button_classes()["context:hidden-label"]
+    node = SimpleNamespace(
+        url="/customer/", label="Customers", icon="", current_page=False, active=False, active_ancestor=True
+    )
+    html = render_to_string("crud_views_coreui/navigation/_menu_link.html", {"node": node})
+    assert '<a class="nav-link active" href="/customer/" aria-current="true">' in html
+    assert f'<span class="{hidden}"> Current section</span>' in html
