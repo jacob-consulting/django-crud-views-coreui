@@ -124,6 +124,21 @@ registrations; revisit when a third theme exists or a registration bug appears.
 - Upstream, no theme change: django-crud-views PR #406 corrects the theme guide's "Authorized data in overridden
   templates", which still said the bulk toolbar renders destinations without access checks (stale after #399).
 
+## 2026-12-02: upstream `6a0fe2ab`, experimental navigation adopted
+
+Design and plan: `superpowers/specs|plans/2026-12-02-experimental-navigation*`. Tabler did the same on its branch
+`feature/experimental-navigation` (`6eca0a9`); the demo ports its example changes.
+
+- Link access (#407–#422, `check_link_access`, access-checked breadcrumb links) and bulk-toolbar access (#404): no
+  theme change. No overridden template changed upstream; all suites passed against the checkout before this work
+  (theme 148, example 265).
+- Experimental navigation (#423, #425, #428, #430): adopted. Theme: the 18 class keys (only with the app installed),
+  the tree CSS (N2), the sidebar menu template (N1). Demo: main menu on `config/navigation.py` (`acme_nav.py` gone),
+  roast batches nested under their lot (`lotbatch`), the lot NavBar, the lot tree. Behaviour changes, as in Tabler:
+  nested order/subscription pages mark Customers; the users "new" page marks nothing; Sales/Customers shows for every
+  signed-in user (the Guardian list passes `check_link_access`, Tabler finding 45, upstream: expected).
+- Example drift against Tabler after the port: `dev/acme_example_drift.md`.
+
 ## Still open (2026-11-21, after PR #3)
 
 #398 (U4) is fixed upstream and adopted here (2026-11-22). Left, none of them blocking:

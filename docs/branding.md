@@ -53,5 +53,7 @@ section headings:
 <li class="nav-title">Catalog</li>
 ```
 
-The demo builds its menu, with permission checks and the active entry, in one template tag
-(`example/config/templatetags/acme_nav.py` in the GitHub repository jacob-consulting/django-crud-views-coreui (not on this site)).
+The demo declares its menu once on django-crud-views' experimental navigation, which checks each link with the
+viewer's permissions and marks the active entry, and renders it with the theme's sidebar template
+(`example/config/navigation.py` in the GitHub repository jacob-consulting/django-crud-views-coreui (not on this site);
+see [Theme internals](theme_internals.md#experimental-navigation)).

@@ -236,6 +236,48 @@ Bulk selection (django-crud-views #392) needs eight button-class keys and no tem
 - The review page renders in the theme's page like any custom form view; result and warning messages go through
   crud_views' own alerts, once.
 
+## Experimental navigation
+
+django-crud-views' optional app `crud_views_experimental` (upstream #423, #425) declares named menus and owner-rooted
+entity trees whose links are checked with the viewer's permissions. The theme supports it without overriding any of
+its templates:
+
+- **Class keys.** `crud_views_coreui.buttons.theme_button_classes()` adds CoreUI values for the 18
+  `experimental-navigation-top:*` and `experimental-navigation-tree:*` keys, only when `crud_views_experimental` is
+  installed (as the `workflow:*` keys only with `crud_views_workflow`), so a project without the app gets no
+  `crud_views.W362`. The `top:*` values are CoreUI navbar classes, for projects that render upstream's stock
+  `navbar.html`.
+- **Tree CSS.** The `tree:*` keys add the theme's `cv-coreui-tree`, `cv-coreui-tree-list`, `cv-coreui-tree-item`,
+  `cv-coreui-tree-row` and `cv-coreui-tree-toggle` classes, which `crud_views_coreui.css` sizes for a narrow card:
+  `.875rem` text, rows of at least 2rem, a 1.75rem toggle column, body-colour links with a hover tint, the current
+  item on `bg-primary-subtle text-primary-emphasis`. Upstream keeps its visual defaults in `:where()` (#430), so these
+  win whatever the stylesheet order. Group headings have no underline.
+- **Sidebar menu.** `crud_views_coreui/navigation/menu_sidebar.html` renders a resolved navigation as `<li>` items for
+  the shell's `ul.sidebar-nav`: a top-level link is a `nav-item`, a group a `nav-title` followed by its children, the
+  link of the current page or section is `active` (the current page also `aria-current="page"`). Upstream's stock
+  `navbar.html` cannot be used there: it brings its own `<nav><ul>`. A group's own URL is not rendered, and only one
+  level of children is.
+- **JavaScript.** Upstream's `tree.js` reads the JS namespace and data prefix from `#cv-config` and toggles through
+  the stock collapse adapter, so it works with the registered `coreui` namespace. The theme ships no script.
+
+### Using it with CoreUI
+
+1. Add `"crud_views_experimental"` to `INSTALLED_APPS` (after `crud_views`).
+2. Declare a navigation and name it: `CRUD_VIEWS_NAVS = {"main": "config.navigation.main"}`.
+3. Override `django_coreui/includes/nav_menu.html`:
+
+   ```django
+   {% load crud_views_experimental_navigation %}{% resolve_navigation "main" as main %}
+   {% render_navigation main template="crud_views_coreui/navigation/menu_sidebar.html" %}
+   ```
+
+4. On pages with a tree, include upstream's `crud_views_experimental/navigation/navigation.css` (in `extra_head`) and
+   `crud_views_experimental/navigation/tree.js` (in `extra_js`); the assets are opt-in per page.
+
+The demo does all four: its main menu is `config/navigation.py`, and every page of a green lot shows the lot tree
+(`roastery/navigation.py`, `roastery/templates/roastery/lot_page.html`). The feature is experimental upstream: a minor
+django-crud-views release may change it.
+
 ## Not covered yet
 
 - A PRO edition (above), and PRO widgets (date range picker, multi select).
