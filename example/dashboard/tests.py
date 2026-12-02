@@ -537,6 +537,13 @@ class ShowCodeTests(TestCase):
         self.assertNotIn("sales/seed.py", labels)
         self.assertFalse([label for label in labels if "/tests" in label])
 
+    def test_code_panel_shows_the_lot_tree_declaration(self):
+        from config.showcode import collect_sources_for_app
+
+        labels = [s.label for s in collect_sources_for_app("roastery")]
+        self.assertIn("roastery/navigation.py", labels)
+        self.assertLess(labels.index("roastery/navigation.py"), labels.index("roastery/views.py"))
+
     def test_code_panel_only_for_example_apps(self):
         from config.showcode import collect_app_sources, collect_sources_for_app
 
@@ -1180,3 +1187,32 @@ class BrandTests(SimpleTestCase):
         dark = css[css.index('[data-coreui-theme="dark"] {') :]
         self.assertIn("--cui-focus-ring-color: rgba(160, 82, 45, 0.25);", light[: light.index("}")])
         self.assertIn("--cui-focus-ring-color: rgba(198, 151, 129, 0.25);", dark[: dark.index("}")])
+
+
+class LotPageMarkupTests(TestCase):
+    """The lot pages' CoreUI markup (roastery/lot_page.html, session_detail.html); their behaviour is tested in
+    roastery/tests.py."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_demo", stdout=StringIO())
+
+    def setUp(self):
+        from roastery.models import CuppingSession
+
+        self.client.force_login(User.objects.get(username="alex"))
+        self.session = CuppingSession.objects.first()
+
+    def test_lot_tree_toggle_is_coreui(self):
+        html = self.client.get(reverse("lot-detail", kwargs={"pk": self.session.lot_id})).content.decode()
+        self.assertRegex(html, r'data-coreui-toggle="collapse"[^>]*data-coreui-target="#lot-tree"')
+        self.assertIn('id="lot-tree"', html)
+        script = Path(finders.find("acme/lot-tree.js")).read_text()
+        self.assertIn('[data-coreui-target="#lot-tree"]', script)
+
+    def test_session_detail_puts_the_facts_first(self):
+        url = reverse("cupping-detail", kwargs={"lot_pk": self.session.lot_id, "pk": self.session.pk})
+        html = self.client.get(url).content.decode()
+        content = html[html.index('id="lot-tree"') :]
+        self.assertLess(content.index(">Session<"), content.index(">Scores<"))
+        self.assertNotRegex(content[content.index(">Session<") - 400 : content.index(">Scores<")], r"col-lg-3")
