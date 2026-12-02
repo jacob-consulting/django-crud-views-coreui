@@ -506,6 +506,26 @@ The gaps found in the AdminLTE tracker apply here as they are:
   Card-view submits ("Mark roasted", "Cancel orders" from `/orders/card/`) were not run in the browser pass; the
   checkbox-to-form binding there is covered by `test_bulk_checkboxes_point_at_the_toolbar_form`.
 
+## Experimental navigation (2026-12-02, upstream `6a0fe2ab`)
+
+django-crud-views' optional app `crud_views_experimental` (#423, #425; tree defaults in `:where()` since #430). The
+theme registers CoreUI values for its 18 class keys only when the app is installed
+(`crud_views_coreui.buttons.theme_button_classes`). Its sister findings are in the Tabler repo's
+`dev/crud_views_upstream_findings_roastery.md` (42-50) and are referenced, not repeated.
+
+## N2. Tree visual defaults are sized for a full-width Bootstrap page
+
+- Status: fixed upstream as far as a theme needs (#430, `6a0fe2ab`: visual defaults in `:where()`, group underline
+  moved into the `tree:group` key); the theme sizes the tree with its own classes · Severity: cosmetic · Tabler
+  findings 42, 50
+- Where: `crud_views_experimental/static/crud_views_experimental/navigation/navigation.css` (2.5rem disclosure column
+  and rows, `.5rem 1rem` link padding, 1rem text).
+- Theme: the `tree:*` keys add `cv-coreui-tree`, `cv-coreui-tree-list`, `cv-coreui-tree-item`, `cv-coreui-tree-row`
+  and `cv-coreui-tree-toggle`; `crud_views_coreui.css` styles only those (no upstream DOM path): `.875rem` text, rows
+  of at least 2rem, a 1.75rem toggle column, body-colour links with a hover tint. Because upstream's small-text size
+  and nested indent are `:where()` defaults as well, CoreUI's `.small` and `.list-unstyled` beat them; two rules
+  restore them (Tabler finding 50, same cause).
+
 ## Theme layout overrides (not upstream gaps)
 
 For the record, so they are not mistaken for missing hooks. Started from the Tabler theme's seven layout overrides;

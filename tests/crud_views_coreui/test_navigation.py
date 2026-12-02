@@ -1,9 +1,18 @@
 """Experimental navigation (django-crud-views' crud_views_experimental app) under the CoreUI theme: class keys, the
 tree CSS and the sidebar menu template."""
 
+import re
+from pathlib import Path
+
+import lxml.html
 import pytest
 from crud_views.lib.button_classes import get_button_classes
+from crud_views_experimental.navigation import Navigation, NavigationContext, NavNode
+from django.contrib.auth.models import AnonymousUser
 from django.core.management import call_command
+from django.test import RequestFactory
+
+import crud_views_coreui
 
 from crud_views_coreui.buttons import COREUI_BUTTON_CLASSES, theme_button_classes
 
@@ -60,3 +69,67 @@ def test_experimental_keys_are_registered():
 def test_tree_keys_carry_theme_classes():
     assert {key: COREUI_BUTTON_CLASSES[key] for key in TREE} == TREE
     assert {key: COREUI_BUTTON_CLASSES[key] for key in TOP} == TOP
+
+
+CSS = Path(crud_views_coreui.__file__).parent / "static" / "crud_views_coreui" / "crud_views_coreui.css"
+
+
+def css_rule(css, selector):
+    """The declarations of the rule whose selector is exactly ``selector``."""
+    match = re.search(r"(?:^|\})\s*" + re.escape(selector) + r"\s*\{([^}]*)\}", css, re.M)
+    assert match, selector
+    return match.group(1)
+
+
+def anonymous_request(path):
+    request = RequestFactory().get(path)
+    request.user = AnonymousUser()
+    request.resolver_match = None
+    return request
+
+
+def test_tree_renders_with_coreui_classes():
+    navigation = Navigation(
+        template="crud_views_experimental/navigation/tree.html",
+        items=[
+            NavNode(id="here", label="Here", url="/here/"),
+            NavNode(id="grp", label="Group", children=[NavNode(id="leaf", label="Leaf", url="/leaf/")]),
+        ],
+    )
+    html = navigation.resolve(NavigationContext(request=anonymous_request("/here/"))).render()
+    assert "data-bs-" not in html
+    doc = lxml.html.fromstring(html)
+    assert "cv-coreui-tree" in doc.get("class").split()
+    link = doc.cssselect('a[href="/here/"]')[0]
+    assert {"cv-coreui-tree-row", "bg-primary-subtle", "text-primary-emphasis"} <= set(link.get("class").split())
+    assert link.get("aria-current") == "page"
+    toggle = doc.cssselect("[data-cv-experimental-toggle]")[0]
+    assert "cv-coreui-tree-toggle" in toggle.get("class").split()
+    group = doc.cssselect("li > span.text-uppercase")[0]
+    assert "cv-coreui-tree-row" in group.get("class").split()
+    assert "text-decoration-underline" not in group.get("class").split()
+
+
+def test_tree_css_does_not_repeat_upstream_dom_path():
+    # Upstream #430 put the tree's visual defaults in :where(), so the theme's classes win without out-ranking
+    # upstream's selectors.
+    css = CSS.read_text()
+    for path in ("[data-cv-experimental-navigation", "li > span", "nav .cv-"):
+        assert path not in css, path
+
+
+def test_tree_css_styles_theme_classes():
+    css = CSS.read_text()
+    assert "font-size: 0.875rem" in css_rule(css, ".cv-coreui-tree")
+    assert "font-size: 0.875rem" in css_rule(css, ".cv-coreui-tree :is(small, .small)")
+    assert "margin-inline-start: 1rem" in css_rule(css, ".cv-coreui-tree-list .cv-coreui-tree-list")
+    assert "grid-template-columns: 1.75rem minmax(0, 1fr)" in css_rule(css, ".cv-coreui-tree-item")
+    assert "min-block-size: 2rem" in css_rule(css, ".cv-coreui-tree-row")
+    toggle = css_rule(css, ".cv-coreui-tree .cv-coreui-tree-toggle")
+    assert "min-inline-size: 1.75rem" in toggle and "padding: 0" in toggle
+
+
+def test_tree_css_tells_the_current_item_by_aria_current():
+    css = CSS.read_text()
+    assert "var(--cui-body-color)" in css_rule(css, "a.cv-coreui-tree-row:not([aria-current])")
+    css_rule(css, "a.cv-coreui-tree-row:not([aria-current]):hover")
