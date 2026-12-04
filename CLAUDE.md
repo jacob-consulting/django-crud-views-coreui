@@ -28,7 +28,8 @@ under `src/` and a demo project under `example/`. Supported: Python 3.12-3.15 x 
 `../django-crud-views` and `../django-crud-views-extensions` are editable path sources (`[tool.uv.sources]`), because the
 theme tracks unreleased upstream features. Both checkouts are read-only for this repo: gaps are worked around here and
 logged in `superpowers/notes/upstream-tracker.md`. nox installs django-crud-views from GitHub `main` (`CRUD_VIEWS` in
-`noxfile.py`) until 1.0.0rc1 is on PyPI, and the declared floor stays lower; `scripts/check_release_floor.py` guards
+`noxfile.py`, overridable with the `CRUD_VIEWS_SPEC` environment variable that django-crud-views' downstream canary
+sets) until 1.0.0rc1 is on PyPI, and the declared floor stays lower; `scripts/check_release_floor.py` guards
 the publish step.
 
 ## Commands

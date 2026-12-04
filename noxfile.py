@@ -4,6 +4,8 @@ Every session installs the built distribution, never the checkout, so packaging 
 files, modules) fail the tests. Local day-to-day runs use `task test` against the sibling checkouts instead.
 """
 
+import os
+
 import nox
 
 PYTHON_VERSIONS = ["3.12", "3.13", "3.14", "3.15"]
@@ -22,10 +24,12 @@ def skip_unsupported(session, django):
         session.skip(f"Django 4.2 does not support Python {session.python}")
 
 
-# The theme tracks django-crud-views features that are not on PyPI yet. Remove this (and the git install in the
-# demo's requirements, once added) when django-crud-views 1.0.0rc1 is released, and raise the floor in pyproject.toml
-# to >=1.0.0rc1 (scripts/check_release_floor.py guards the publish workflow until then).
-CRUD_VIEWS = (
+# The theme tracks django-crud-views features that are not on PyPI yet, so the default installs django-crud-views
+# from GitHub `main`. Once django-crud-views 1.0.0rc1 is released, replace that default here (and any git install in
+# the demo's requirements) with the PyPI requirement and raise the floor in pyproject.toml to >=1.0.0rc1
+# (scripts/check_release_floor.py guards the publish workflow until then). Keep the CRUD_VIEWS_SPEC override:
+# django-crud-views' downstream canary sets it to test this theme against the core checkout of a pull request.
+CRUD_VIEWS = os.environ.get("CRUD_VIEWS_SPEC") or (
     "django-crud-views[workflow,polymorphic,guardian,ordered]"
     " @ git+https://github.com/jacob-consulting/django-crud-views@main"
 )
