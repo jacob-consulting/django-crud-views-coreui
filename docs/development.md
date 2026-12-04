@@ -60,7 +60,7 @@ uvx nox -s docs    # the documentation, strict
 
 The matrix is Python 3.12-3.15 x Django 4.2, 5.2, 6.1 (Django 4.2 only on Python 3.12 and 3.13). Until
 django-crud-views 1.0.0rc1 is on PyPI, nox installs django-crud-views from its GitHub `main` (`CRUD_VIEWS` in
-`noxfile.py`).
+`noxfile.py`, overridable with `CRUD_VIEWS_SPEC`, which django-crud-views' downstream canary sets).
 
 Lint with ruff:
 
@@ -98,7 +98,9 @@ See [Icons](icons.md).
 
 ## Releasing
 
-1. Once django-crud-views 1.0.0rc1 is on PyPI: remove `CRUD_VIEWS` from `noxfile.py`, raise the floor in
+1. Once django-crud-views 1.0.0rc1 is on PyPI: replace the git default of `CRUD_VIEWS` in `noxfile.py` with the PyPI
+   requirement `django-crud-views[workflow,polymorphic,guardian,ordered]>=1.0.0rc1` (keep the `CRUD_VIEWS_SPEC`
+   override: django-crud-views' downstream canary uses it), raise the floor in
    `pyproject.toml` to `django-crud-views (>=1.0.0rc1)`.
 2. Update `CHANGELOG.md`.
 3. The first release is the version already in the files: `git tag v0.1.0`. Later ones:
