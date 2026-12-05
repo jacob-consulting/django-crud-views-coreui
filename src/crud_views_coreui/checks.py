@@ -1,4 +1,4 @@
-from crud_views.lib.icons import _get_renderers, _icon_str, get_icons
+from crud_views.lib.icons import get_icon_renderer, get_icons, resolve_icon
 from django.apps import apps
 from django.core.checks import CheckMessage, Error, Tags, Warning, register
 
@@ -10,13 +10,13 @@ from django_coreui.icons import ICONS
 def check_coreui_icons(app_configs=None, **kwargs) -> list[CheckMessage]:
     """Warn when a ``coreui:`` icon value has no SVG in ``django_coreui.icons.ICONS``."""
     messages: list[CheckMessage] = []
-    if _get_renderers().get("coreui") is not render:
+    if get_icon_renderer("coreui") is not render:
         return messages  # the project remapped the prefix to another renderer
     for key, value in get_icons().items():
-        stripped = _icon_str(value)
-        if stripped is None or not stripped.startswith("coreui:"):
+        resolved = resolve_icon(value)
+        if resolved is None or resolved[0] != "coreui":
             continue
-        name = stripped.split(":", 1)[1]
+        _, name = resolved
         if name not in ICONS:
             messages.append(
                 Warning(
