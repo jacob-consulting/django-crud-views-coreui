@@ -84,6 +84,7 @@ def tests(session, django):
 @nox.session(python=PYTHON_VERSIONS, venv_backend="uv")
 @nox.parametrize("django", DJANGO_VERSIONS)
 def examples(session, django):
+    # requirements/demo.txt too: proves the Render build's requirements resolve together with the package.
     skip_unsupported(session, django)
     session.install(
         "--no-sources",
@@ -91,6 +92,8 @@ def examples(session, django):
         crispy_bootstrap5(django),
         CRUD_VIEWS,
         ".[examples,test]",
+        "-r",
+        "requirements/demo.txt",
     )
 
     env = {"PYTHONPATH": ""}
