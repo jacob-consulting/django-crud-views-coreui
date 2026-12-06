@@ -12,6 +12,7 @@ from django.core.checks import run_checks
 from django.test import SimpleTestCase, TestCase, override_settings
 
 import crud_views_coreui
+import crud_views_coreui.checks
 from crud_views_coreui.buttons import COREUI_BUTTON_CLASSES
 from crud_views_coreui.icons import COREUI_ICONS
 from django_coreui.icons import ICONS, svg
@@ -243,6 +244,28 @@ class IconCheckTests(TestCase):
         CRUD_VIEWS_ICON_LIBRARIES={"coreui": {"renderer": "font", "class": "icon {name}"}},
     )
     def test_w001_silent_when_prefix_remapped(self):
+        self.assertEqual([m.id for m in run_checks() if m.id.startswith("crud_views_coreui.")], [])
+
+    def test_checks_use_public_icon_api(self):
+        # upstream #446: get_icon_renderer() + resolve_icon() are the stable route for theme checks
+        source = Path(crud_views_coreui.checks.__file__).read_text()
+        self.assertNotIn("_get_renderers", source)
+        self.assertNotIn("_icon_str", source)
+
+    @override_settings(CRUD_VIEWS_ICONS={"detail": "fa-solid fa-truck"})
+    def test_w001_ignores_raw_classes(self):
+        self.assertEqual([m.id for m in run_checks() if m.id.startswith("crud_views_coreui.")], [])
+
+    @override_settings(CRUD_VIEWS_ICONS={"detail": "update", "update": "coreui:cil-nope"})
+    def test_w001_ignores_semantic_aliases(self):
+        # one lookup step only (upstream W357): "detail" -> "update" is a raw class, not the coreui value behind it
+        messages = [m for m in run_checks() if m.id == "crud_views_coreui.W001"]
+        self.assertEqual(len(messages), 1)
+        self.assertIn("'update'", messages[0].msg)
+        self.assertNotIn("'detail'", messages[0].msg)
+
+    @override_settings(CRUD_VIEWS_ICONS={"detail": None, "person": ""})
+    def test_w001_ignores_switched_off(self):
         self.assertEqual([m.id for m in run_checks() if m.id.startswith("crud_views_coreui.")], [])
 
 
