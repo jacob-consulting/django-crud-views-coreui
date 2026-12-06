@@ -16,15 +16,15 @@ from crud_views.lib.views import (
     CardListViewPermissionRequired,
     CreateViewPermissionRequired,
     DeleteViewPermissionRequired,
+    ListViewFilterFormHelper,
     ListViewPermissionRequired,
     ListViewTableFilterMixin,
     ListViewTableMixin,
     MessageMixin,
-    OrderedUpDownPermissionRequired,
+    OrderedDownViewPermissionRequired,
     OrderedUpViewPermissionRequired,
     UpdateViewPermissionRequired,
 )
-from crud_views.lib.views.list import ListViewFilterFormHelper
 from crud_views.lib.viewset import ViewSet
 from crud_views_object_detail.lib import BadgeConfig, ObjectDetailMixin, ObjectDetailViewPermissionRequired, x
 from crud_views_polymorphic.lib import (
@@ -274,6 +274,6 @@ class CategoryUpView(BreadcrumbMixin, MessageMixin, OrderedUpViewPermissionRequi
     cv_message_template_code = _("Moved category “{{ object }}” up")
 
 
-class CategoryDownView(BreadcrumbMixin, MessageMixin, OrderedUpDownPermissionRequired):
+class CategoryDownView(BreadcrumbMixin, MessageMixin, OrderedDownViewPermissionRequired):
     cv_viewset = cv_category
     cv_message_template_code = _("Moved category “{{ object }}” down")

@@ -31,6 +31,20 @@ theme's colour and icon names; Tabler's palette `green`/`azure`/`orange`/... is 
 `success`/`info`/`warning`/...), **wiring** (theme package names, paths, URLs), **deploy** (Tabler's public demo on
 Render), **tests** (assertions about the theme's markup, CoreUI-only guards).
 
+### Upstream `b6dc4f10` (2026-12-06): not yet in Tabler
+
+Drift to close, not a deliberate difference. This repo's demo follows django-crud-views #457
+(`OrderedUpDownPermissionRequired` renamed to `OrderedDownViewPermissionRequired`, no alias) and takes
+`ListViewFilterFormHelper`, `CustomFormViewPermissionRequired`, `CustomFormNoObjectViewPermissionRequired`,
+`NaturalTimeColumn` and `cv_is_modal_request` from their package-level paths (#438, #442). Tabler's demo still has the
+old import and fails to import `catalog/views.py` against upstream `main`; it needs the same change, after which these
+rows go away.
+
+| Path | Kind | What differs |
+|---|---|---|
+| `catalog/views.py`, `roastery/views.py`, `showcase/views.py`, `sales/views/{customers,order_actions,orders,subscriptions}.py` | pending | the import changes above |
+| `dashboard/tests.py` | pending | `PublicImportTests` guards those imports; port it with them |
+
 ### Experimental navigation port (2026-12-02)
 
 | Path | Kind | What differs |

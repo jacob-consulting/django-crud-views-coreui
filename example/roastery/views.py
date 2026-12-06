@@ -15,19 +15,19 @@ from crud_views.lib.crispy import Column3, Column4, CrispyDeleteForm, CrispyView
 from crud_views.lib.formsets import FormSetMixin
 from crud_views.lib.navbar import CrudViewNavBarMixin, NavBar, NavItem
 from crud_views.lib.table import LinkDetailColumn, Table
-from crud_views.lib.view.base import cv_is_modal_request
+from crud_views.lib.view import cv_is_modal_request
 from crud_views.lib.views import (
     CreateViewParentMixin,
     CreateViewPermissionRequired,
     DeleteViewPermissionRequired,
     DetailViewPermissionRequired,
+    ListViewFilterFormHelper,
     ListViewPermissionRequired,
     ListViewTableFilterMixin,
     ListViewTableMixin,
     MessageMixin,
     UpdateViewPermissionRequired,
 )
-from crud_views.lib.views.list import ListViewFilterFormHelper
 from crud_views.lib.viewset import ParentViewSet, ViewSet
 from crud_views_experimental.navigation import CrudViewNavigationMixin, NavigationContext
 from crud_views_object_detail.lib import ObjectDetailViewPermissionRequired, x

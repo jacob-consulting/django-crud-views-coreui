@@ -151,6 +151,38 @@ Design and plan: `superpowers/specs|plans/2026-12-02-experimental-navigation*`. 
   | 375 px: "This lot" card starts collapsed, the header toggle opens it | pass |
   | score badges on one line in the col-lg-3 card | failed first (N3), pass after the N3 rule |
 
+## 2026-12-06: upstream `b6dc4f10`, rc1 hardening adopted
+
+Design and plan: `superpowers/specs|plans/2026-12-06-adopt-upstream-b6dc4f10*`. Previous sync: `6a0fe2ab`.
+
+- #457 renamed `OrderedUpDownPermissionRequired` to `OrderedDownViewPermissionRequired` with no alias, which broke the
+  demo (`catalog/views.py` failed to import: 244 example tests and `manage.py check`). Upstream's CoreUI canary (#454)
+  runs only our `tests` nox session, not `examples`, so it stayed green. Fixed in the demo.
+- #446: W001 now uses the stable `get_icon_renderer("coreui")` and `resolve_icon()` instead of the private
+  `_get_renderers` / `_icon_str`; behaviour unchanged.
+- #442, #438: the demo imports `ListViewFilterFormHelper`, `CustomForm*PermissionRequired`, `NaturalTimeColumn` and
+  `cv_is_modal_request` from the package level (`PublicImportTests` guards it). Demo tests keep `_REGISTRY` and
+  `crud_views_settings`, which upstream now classifies as internal (test-only use here).
+- No action: the W352/W357 split (#465), the removed `crud_views/shared/config.html` (never overridden here), the W111
+  layout check (#458; the theme and the demo pass), the raised floors (#463: Django 4.2.8, Guardian 3.3.1, polymorphic
+  4.6.0; our own `django (>=4.2)` stays, django-crud-views enforces 4.2.8), German catalogues (#455).
+- Tabler's demo needs the same import changes: `dev/acme_example_drift.md`.
+- Suites after the change: crispy 37, theme 167, shell 88, example 290; system check clean.
+
+## 2026-12-06: #466 card action emphasis adopted ahead of merge
+
+Design and plan: `superpowers/specs|plans/2026-12-06-card-action-emphasis*`. Upstream source: branch
+`gsd/phase-07.3-render-stock-card-actions-without-filled-buttons-and-documen` @ `e9a120d1`, not yet on `main`
+(`b6dc4f10`).
+
+- #466 makes stock card actions unfilled and documents the rule (`docs/reference/buttons.md#emphasis`): repeated list
+  and card actions are unfilled, the lead card action keeps a primary outline, filled buttons are for page-level
+  regions (form submit, context toolbar, bulk toolbar). The theme's other card keys already conformed; `card:primary`
+  and `card:primary:icon` change from `btn-primary` to `btn-outline-primary`.
+- The theme owns these values, so nothing breaks if #466 changes before it merges. Re-check at the next sync against
+  the merged `buttons.md#emphasis`.
+- Tabler still has a filled `card:primary` (its repo).
+
 ## Still open (2026-11-21, after PR #3)
 
 #398 (U4) is fixed upstream and adopted here (2026-11-22). Left, none of them blocking:

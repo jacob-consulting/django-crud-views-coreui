@@ -33,8 +33,10 @@ def test_icon_value_diagnostics(value, warns):
         assert f"Icon 'probe' = {value!r}:" in messages[0].msg
 
 
-def test_semantic_value_uses_public_resolution():
+def test_semantic_alias_warns_only_where_it_renders():
+    # resolve_icon() does one lookup step, as {% cv_icon %} does: "probe" renders the raw class "target", not the
+    # CoreUI icon, so only "target" warns. Upstream's W357 reports the alias chain itself.
     with override_settings(CRUD_VIEWS_ICONS={"probe": "target", "target": "coreui:cil-does-not-exist"}):
         messages = check_coreui_icons()
-    assert len(messages) == 2
-    assert any("Icon 'probe' = 'target':" in message.msg for message in messages)
+    assert len(messages) == 1
+    assert "Icon 'target' = 'coreui:cil-does-not-exist':" in messages[0].msg

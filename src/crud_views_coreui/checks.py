@@ -13,10 +13,10 @@ def check_coreui_icons(app_configs=None, **kwargs) -> list[CheckMessage]:
     if get_icon_renderer("coreui") is not render:
         return messages  # the project remapped the prefix to another renderer
     for key, value in get_icons().items():
-        resolved = resolve_icon(value)
+        resolved = resolve_icon(key)  # one lookup step: the table value, or None when switched off
         if resolved is None or resolved[0] != "coreui":
             continue
-        _, name = resolved
+        name = resolved[1]
         if name not in ICONS:
             messages.append(
                 Warning(
