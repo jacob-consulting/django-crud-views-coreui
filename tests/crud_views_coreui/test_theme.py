@@ -749,9 +749,17 @@ class CardThemeTests(TestCase):
         # The stock card grid is a .row without a vertical gutter: card:root keeps upstream's bottom margin.
         self.assertEqual(COREUI_BUTTON_CLASSES["card:root"], "card mb-4")
 
+    def test_card_primary_is_an_outline(self):
+        # upstream #466: card actions are unfilled; the lead action keeps a primary outline.
+        self.assertEqual(COREUI_BUTTON_CLASSES["card:primary"], "btn btn-sm btn-outline-primary")
+        self.assertEqual(
+            COREUI_BUTTON_CLASSES["card:primary:icon"], "btn btn-sm btn-outline-primary cv-coreui-icon-btn"
+        )
+
     def test_card_action_variants(self):
         html = self.get()
-        self.assertIn('class="btn btn-sm btn-primary flex-grow-1"', html)  # primary + flex, labelled: not square
+        self.assertIn('class="btn btn-sm btn-outline-primary flex-grow-1"', html)  # lead action: primary outline (#466)
+        self.assertNotRegex(html, r'class="btn btn-sm btn-primary[ "]')  # no filled button on a card
         self.assertIn('class="btn btn-sm btn-ghost-secondary cv-coreui-icon-btn"', html)  # tertiary:icon (delete)
         open_ = re.search(r'<a\b[^>]*cv-key="detail"[^>]*>.*?</a>', html, re.S).group(0)
         self.assertIn("<svg", open_)  # label mode "both", upstream's card default (#213): icon and text
