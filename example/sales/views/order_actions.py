@@ -9,8 +9,7 @@ with the reason, while the order has no lines.
 """
 
 from crud_views.lib.crispy import CrispyViewMixin
-from crud_views.lib.views import DetailViewPermissionRequired, MessageMixin
-from crud_views.lib.views.form import CustomFormViewPermissionRequired
+from crud_views.lib.views import CustomFormViewPermissionRequired, DetailViewPermissionRequired, MessageMixin
 from crud_views_workflow.lib import WorkflowForm, WorkflowViewPermissionRequired
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _

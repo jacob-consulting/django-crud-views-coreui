@@ -11,8 +11,7 @@ from crud_views.lib.breadcrumb import CrudViewBreadcrumbMixin
 from crud_views.lib.crispy import Column3, Column4, CrispyDeleteForm, CrispyViewMixin
 from crud_views.lib.navbar import CrudViewNavBarMixin, NavBar, NavItem
 from crud_views.lib.table import LinkDetailColumn, Table
-from crud_views.lib.views import ListViewTableFilterMixin, ListViewTableMixin, MessageMixin
-from crud_views.lib.views.list import ListViewFilterFormHelper
+from crud_views.lib.views import ListViewFilterFormHelper, ListViewTableFilterMixin, ListViewTableMixin, MessageMixin
 from crud_views.lib.viewset import AncestorPolicy, context_buttons_default
 from crud_views_guardian.lib.views import (
     GuardianCreateViewPermissionRequired,

@@ -1216,3 +1216,26 @@ class LotPageMarkupTests(TestCase):
         content = html[html.index('id="lot-tree"') :]
         self.assertLess(content.index(">Session<"), content.index(">Scores<"))
         self.assertNotRegex(content[content.index(">Session<") - 400 : content.index(">Scores<")], r"col-lg-3")
+
+
+class PublicImportTests(SimpleTestCase):
+    """The demo imports upstream names from their public package-level paths (django-crud-views #438, #442, #457)."""
+
+    NEEDLES = (
+        "crud_views.lib.views." + "list import",
+        "crud_views.lib.views." + "form import",
+        "crud_views.lib.table." + "columns import",
+        "crud_views.lib.view." + "base import",
+        "OrderedUpDown" + "PermissionRequired",
+    )
+
+    def test_demo_uses_package_level_imports(self):
+        root = Path(settings.BASE_DIR)
+        offenders = sorted(
+            f"{path.relative_to(root)}: {needle}"
+            for path in root.rglob("*.py")
+            if "migrations" not in path.parts
+            for needle in self.NEEDLES
+            if needle in path.read_text()
+        )
+        self.assertEqual(offenders, [])

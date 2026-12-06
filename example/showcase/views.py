@@ -20,19 +20,18 @@ from crud_views.lib.crispy import (
     CrispyModelForm,
     CrispyViewMixin,
 )
-from crud_views.lib.table import LinkDetailColumn, Table
-from crud_views.lib.table.columns import NaturalTimeColumn
+from crud_views.lib.table import LinkDetailColumn, NaturalTimeColumn, Table
 from crud_views.lib.views import (
     CreateViewPermissionRequired,
     DeleteViewPermissionRequired,
     DetailViewPermissionRequired,
+    ListViewFilterFormHelper,
     ListViewPermissionRequired,
     ListViewTableFilterMixin,
     ListViewTableMixin,
     MessageMixin,
     UpdateViewPermissionRequired,
 )
-from crud_views.lib.views.list import ListViewFilterFormHelper
 from crud_views.lib.viewset import ViewSet
 from django import forms
 
