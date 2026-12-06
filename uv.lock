@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -338,17 +338,17 @@ requires-dist = [
     { name = "bump-my-version", marker = "extra == 'dev'" },
     { name = "crispy-bootstrap5", specifier = ">=2023.10" },
     { name = "cssselect", marker = "extra == 'test'" },
-    { name = "django", specifier = ">=4.2.0" },
+    { name = "django", specifier = ">=4.2.8" },
     { name = "django-crispy-forms", specifier = ">=2.0" },
     { name = "django-crud-views", extras = ["workflow", "polymorphic", "ordered", "guardian"], marker = "extra == 'all'" },
     { name = "django-filter", specifier = ">=21.1" },
     { name = "django-fsm-2", marker = "extra == 'workflow'", specifier = ">=4.0.0" },
     { name = "django-fsm-2-admin", marker = "extra == 'workflow'", specifier = ">=2.0.1" },
-    { name = "django-guardian", marker = "extra == 'guardian'", specifier = ">=2.4" },
-    { name = "django-guardian", marker = "extra == 'test'", specifier = ">=2.4" },
+    { name = "django-guardian", marker = "extra == 'guardian'", specifier = ">=3.3.1" },
+    { name = "django-guardian", marker = "extra == 'test'", specifier = ">=3.3.1" },
     { name = "django-ordered-model", marker = "extra == 'ordered'", specifier = ">=3.4.3" },
     { name = "django-pipeline", marker = "extra == 'test'" },
-    { name = "django-polymorphic", marker = "extra == 'polymorphic'", specifier = ">=3.1.0" },
+    { name = "django-polymorphic", marker = "extra == 'polymorphic'", specifier = ">=4.6.0" },
     { name = "django-tables2", specifier = ">=2.5.3" },
     { name = "lxml", marker = "extra == 'test'" },
     { name = "mkdocs", marker = "extra == 'dev'", specifier = ">=1.6.1" },
@@ -357,7 +357,7 @@ requires-dist = [
     { name = "nox", marker = "extra == 'test'" },
     { name = "polib", marker = "extra == 'test'" },
     { name = "pre-commit", marker = "extra == 'dev'" },
-    { name = "pydantic", specifier = ">=2.2.1" },
+    { name = "pydantic", specifier = ">=2.9.0" },
     { name = "pygments", marker = "extra == 'examples'" },
     { name = "pymdown-extensions", marker = "extra == 'dev'", specifier = ">=10.0" },
     { name = "pytest", marker = "extra == 'test'" },
@@ -367,8 +367,9 @@ requires-dist = [
     { name = "pytest-random-order", marker = "extra == 'test'" },
     { name = "pytest-xdist", marker = "extra == 'test'" },
     { name = "python-box", specifier = ">=6.0.2" },
+    { name = "pyyaml", marker = "extra == 'test'" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.17,<0.18" },
-    { name = "typing-extensions", specifier = ">=4.7.1" },
+    { name = "typing-extensions", specifier = ">=4.12.0" },
 ]
 provides-extras = ["workflow", "polymorphic", "ordered", "guardian", "all", "dev", "test", "examples"]
 
@@ -396,7 +397,9 @@ dev = [
 examples = [
     { name = "django-crud-views", extra = ["guardian", "ordered", "polymorphic", "workflow"] },
     { name = "django-crud-views-extensions" },
+    { name = "django-ratelimit" },
     { name = "pygments" },
+    { name = "whitenoise" },
 ]
 test = [
     { name = "cssselect" },
@@ -420,6 +423,7 @@ requires-dist = [
     { name = "django-crud-views", editable = "../django-crud-views" },
     { name = "django-crud-views", extras = ["workflow", "polymorphic", "guardian", "ordered"], marker = "extra == 'examples'", editable = "../django-crud-views" },
     { name = "django-crud-views-extensions", marker = "extra == 'examples'", editable = "../django-crud-views-extensions" },
+    { name = "django-ratelimit", marker = "extra == 'examples'", specifier = ">=4.1" },
     { name = "lxml", marker = "extra == 'test'" },
     { name = "mkdocs", marker = "extra == 'dev'", specifier = ">=1.6.1" },
     { name = "mkdocs-awesome-pages-plugin", marker = "extra == 'dev'", specifier = ">=2.10.1" },
@@ -435,6 +439,7 @@ requires-dist = [
     { name = "pytest-random-order", marker = "extra == 'test'" },
     { name = "pytest-xdist", marker = "extra == 'test'" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.17,<0.18" },
+    { name = "whitenoise", marker = "extra == 'examples'", specifier = ">=6.9" },
 ]
 provides-extras = ["examples", "test", "dev"]
 
@@ -531,6 +536,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/13/d2/2760062d571e534153e5e842ee56660b0ea87c0da93c2dd87a4c44becbf0/django_polymorphic-4.11.7.tar.gz", hash = "sha256:9d616e9e2870efd62a5ee387294830c80935a31786e50da137bd76668dd5437d", size = 62105, upload-time = "2026-08-01T06:40:26.796Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/9e/db/544272a8852d47fe5a6e7b29b4dd8050e89fb674dec447c93c5284c5a427/django_polymorphic-4.11.7-py3-none-any.whl", hash = "sha256:23ee903f79b9c4ebd36fee952f955d80c3d51f3eee9fa23639c4bafe3be616a2", size = 79239, upload-time = "2026-08-01T06:40:25.431Z" },
+]
+
+[[package]]
+name = "django-ratelimit"
+version = "4.1.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/6f/8f/94038fe739b095aca3e4708ecc8a4e77f1fcfd87bed5d6baff43d4c80bc4/django-ratelimit-4.1.0.tar.gz", hash = "sha256:555943b283045b917ad59f196829530d63be2a39adb72788d985b90c81ba808b", size = 11551, upload-time = "2023-07-24T20:34:32.374Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fb/78/2c59b30cd8bc8068d02349acb6aeed5c4e05eb01cdf2107ccd76f2e81487/django_ratelimit-4.1.0-py2.py3-none-any.whl", hash = "sha256:d047a31cf94d83ef1465d7543ca66c6fc16695559b5f8d814d1b51df15110b92", size = 11608, upload-time = "2023-07-24T20:34:31.362Z" },
 ]
 
 [[package]]
@@ -1681,4 +1695,13 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/63/6f/b321f10c2298e7d16cffc1a5f05f3d7e5231b45f9e68af5ee378e23bb2e5/wcwidth-0.9.4-cp315-cp315t-win_amd64.whl", hash = "sha256:12786620375dc83fabf4b2b2aa52416fef2bc6094522ea29c8a53c75b0dfe9b6", size = 603485, upload-time = "2026-10-24T18:11:43.052Z" },
     { url = "https://files.pythonhosted.org/packages/4e/cc/7eeb28059186cae72a770df79e744f232ef068192a5a588b718473e35bb4/wcwidth-0.9.4-cp315-cp315t-win_arm64.whl", hash = "sha256:2cca7b5d0b9d0ae49068d3ce806e965326a987f555b62eaa322223396e10d01b", size = 605198, upload-time = "2026-10-24T18:11:33.75Z" },
     { url = "https://files.pythonhosted.org/packages/6f/0c/309b1813b230d1dbbd6f2c2ab2bb21ef68992358977605d9ef289bbfedcc/wcwidth-0.9.4-py3-none-any.whl", hash = "sha256:901eace6d2dd25ebb917d0ce5db18e5c537e1504c905cf32f0d006c12098b05d", size = 301806, upload-time = "2026-10-24T18:10:52.651Z" },
+]
+
+[[package]]
+name = "whitenoise"
+version = "6.12.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/cb/2a/55b3f3a4ec326cd077c1c3defeee656b9298372a69229134d930151acd01/whitenoise-6.12.0.tar.gz", hash = "sha256:f723ebb76a112e98816ff80fcea0a6c9b8ecde835f8ddda25df7a30a3c2db6ad", size = 26841, upload-time = "2026-02-27T00:05:42.028Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/db/eb/d5583a11486211f3ebd4b385545ae787f32363d453c19fffd81106c9c138/whitenoise-6.12.0-py3-none-any.whl", hash = "sha256:fc5e8c572e33ebf24795b47b6a7da8da3c00cff2349f5b04c02f28d0cc5a3cc2", size = 20302, upload-time = "2026-02-27T00:05:40.086Z" },
 ]

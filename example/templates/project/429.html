@@ -1,0 +1,13 @@
+{% extends "django_coreui/base.html" %}
+{# config.ratelimit.WriteRateLimitMiddleware (public demo only): a visitor saved too often. #}
+{% block title %}Too many changes{% endblock %}
+{% block body %}
+<div class="bg-body-tertiary min-vh-100 d-flex flex-row align-items-center">
+  <div class="container coreui-login-container">
+    <div class="alert alert-warning" role="alert">
+      <h4 class="alert-heading">Too many changes</h4>
+      <div>This public demo limits how often one visitor can save. Please try again in a minute.</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

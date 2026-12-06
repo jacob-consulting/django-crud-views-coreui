@@ -40,6 +40,9 @@ examples = [
     "django-crud-views[workflow,polymorphic,guardian,ordered]",
     "django-crud-views-extensions (>=0.4.0)",
     "pygments",
+    # the public demo's settings (config.settings_demo) and their tests; gunicorn is in requirements/demo.txt
+    "whitenoise (>=6.9)",
+    "django-ratelimit (>=4.1)",
 ]
 
 test = [
