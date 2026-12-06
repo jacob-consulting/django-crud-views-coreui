@@ -169,6 +169,20 @@ Design and plan: `superpowers/specs|plans/2026-12-06-adopt-upstream-b6dc4f10*`. 
 - Tabler's demo needs the same import changes: `dev/acme_example_drift.md`.
 - Suites after the change: crispy 37, theme 167, shell 88, example 290; system check clean.
 
+## 2026-12-06: #466 card action emphasis adopted ahead of merge
+
+Design and plan: `superpowers/specs|plans/2026-12-06-card-action-emphasis*`. Upstream source: branch
+`gsd/phase-07.3-render-stock-card-actions-without-filled-buttons-and-documen` @ `e9a120d1`, not yet on `main`
+(`b6dc4f10`).
+
+- #466 makes stock card actions unfilled and documents the rule (`docs/reference/buttons.md#emphasis`): repeated list
+  and card actions are unfilled, the lead card action keeps a primary outline, filled buttons are for page-level
+  regions (form submit, context toolbar, bulk toolbar). The theme's other card keys already conformed; `card:primary`
+  and `card:primary:icon` change from `btn-primary` to `btn-outline-primary`.
+- The theme owns these values, so nothing breaks if #466 changes before it merges. Re-check at the next sync against
+  the merged `buttons.md#emphasis`.
+- Tabler still has a filled `card:primary` (its repo).
+
 ## Still open (2026-11-21, after PR #3)
 
 #398 (U4) is fixed upstream and adopted here (2026-11-22). Left, none of them blocking:

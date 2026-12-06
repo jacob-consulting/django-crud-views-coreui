@@ -52,7 +52,8 @@ COREUI_BUTTON_CLASSES: dict[str, str] = {
     "list:secondary": "btn btn-sm btn-ghost-secondary",
     "list:tertiary": "btn btn-sm btn-ghost-secondary",
     "list:danger": "btn btn-sm btn-ghost-danger",
-    "card:primary": "btn btn-sm btn-primary",
+    # Card actions are unfilled (upstream #466); the lead action keeps a primary outline, distinct from Edit.
+    "card:primary": "btn btn-sm btn-outline-primary",
     "card:secondary": "btn btn-sm btn-outline-secondary",
     "card:tertiary": "btn btn-sm btn-ghost-secondary",
     "card:danger": "btn btn-sm btn-ghost-danger",
@@ -65,7 +66,7 @@ COREUI_BUTTON_CLASSES: dict[str, str] = {
     "list:secondary:icon": "btn btn-sm btn-ghost-secondary cv-coreui-icon-btn",
     "list:tertiary:icon": "btn btn-sm btn-ghost-secondary cv-coreui-icon-btn",
     "list:danger:icon": "btn btn-sm btn-ghost-danger cv-coreui-icon-btn",
-    "card:primary:icon": "btn btn-sm btn-primary cv-coreui-icon-btn",
+    "card:primary:icon": "btn btn-sm btn-outline-primary cv-coreui-icon-btn",
     "card:secondary:icon": "btn btn-sm btn-outline-secondary cv-coreui-icon-btn",
     "card:tertiary:icon": "btn btn-sm btn-ghost-secondary cv-coreui-icon-btn",
     "card:danger:icon": "btn btn-sm btn-ghost-danger cv-coreui-icon-btn",
