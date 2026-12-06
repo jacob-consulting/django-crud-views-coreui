@@ -10,7 +10,9 @@ The app code never imports the theme: it is a plain django-crud-views project wi
 `INSTALLED_APPS`. It names icons by meaning (`"customer"`, `"order"`); one table, `ACME_ICONS`, maps those names to
 CoreUI icons (see [Icons](icons.md)).
 
-There is no public demo yet: run it locally.
+Try it online at [django-crud-views-coreui-demo.onrender.com](https://django-crud-views-coreui-demo.onrender.com): sign in as `alex`, `sam` or `kim` (password
+`demo`). It runs on Render's free plan, so the first request after a pause may take a minute, and its data is reset
+every night.
 
 ## Locally
 

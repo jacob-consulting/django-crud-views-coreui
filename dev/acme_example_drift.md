@@ -75,4 +75,5 @@ rows go away.
 | `templates/django_coreui/` / `templates/django_tabler/` | markup | each shell's branding overrides |
 | Tabler only: `dashboard/static/dashboard/app.css` | markup | ApexCharts cannot apply opacity to Tabler's `oklch()` colours; CoreUI's colours need no fix |
 | `sales/tests/test_bulk.py`, `test_customers.py`, `test_navbar.py`, `test_orders.py`, `shipping/tests.py`, `showcase/tests.py` | tests | assertions about each theme's markup; test order |
-| Tabler only: `config/boot.py`, `ratelimit.py`, `settings_demo.py`, `urls_demo.py`, `test_boot.py`, `test_demo.py`, `test_ratelimit.py`, `templates/project/429.html` | deploy | Tabler's public demo on Render |
+| `config/settings_demo.py`, `config/test_demo.py` | deploy | the settings comment names only the Render host (this repo has no local tunnel host); `test_local_tunnel_host_is_not_allowed` is Tabler only |
+| repo root: `render.yaml`, `.github/workflows/demo.yml` | deploy | service `django-crud-views-coreui-demo`; deploys only when the workflow is started by hand (no release tags yet), Tabler also deploys on `v*` tags |

@@ -4,6 +4,7 @@
 [![Lint](https://github.com/jacob-consulting/django-crud-views-coreui/actions/workflows/lint.yml/badge.svg)](https://github.com/jacob-consulting/django-crud-views-coreui/actions/workflows/lint.yml)
 [![Coverage](https://codecov.io/gh/jacob-consulting/django-crud-views-coreui/branch/main/graph/badge.svg)](https://codecov.io/gh/jacob-consulting/django-crud-views-coreui)
 [![Docs](https://readthedocs.org/projects/django-crud-views-coreui/badge/?version=latest)](https://django-crud-views-coreui.readthedocs.io/en/latest/)
+[![Demo](https://github.com/jacob-consulting/django-crud-views-coreui/actions/workflows/demo.yml/badge.svg)](https://django-crud-views-coreui-demo.onrender.com)
 
 Current version: 0.1.0
 
@@ -18,10 +19,11 @@ One distribution, two Django apps:
   django-crispy-forms template pack.
 
 Python 3.12-3.15, Django 4.2, 5.2 and 6.1. CoreUI loads from the jsDelivr CDN with Subresource Integrity hashes.
-Work in progress: not released yet, and there is no public demo yet.
+Work in progress: not released yet.
 
 - Source and issues: https://github.com/jacob-consulting/django-crud-views-coreui
 - Documentation: https://django-crud-views-coreui.readthedocs.io/
+- Live demo: https://django-crud-views-coreui-demo.onrender.com (sign in as `alex`, `sam` or `kim`, password `demo`)
 
 ## Free and PRO
 
@@ -63,6 +65,10 @@ Branding (site name, logo, menu, default colour mode and sidebar) is done by ove
 `example/` is a back office for a specialty coffee roastery (customers, orders, subscriptions, products, green coffee
 lots, cupping, roast batches, shipments), built with django-crud-views and themed by this package. The app code never
 imports the theme; every crud_views page has a "Show code" panel, and `/theming/` shows the whole theme.
+
+Try it online at https://django-crud-views-coreui-demo.onrender.com: sign in as `alex`, `sam` or `kim` (password
+`demo`). It runs on Render's free plan, so the first request after a pause may take a minute, and its data is reset
+every night.
 
 ### Run it
 

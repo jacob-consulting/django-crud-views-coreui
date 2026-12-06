@@ -28,6 +28,7 @@ Supported: Python 3.12-3.15, Django 4.2, 5.2 and 6.1, django-crud-views >=0.30. 
 - [Icons](icons.md) and the [crispy template pack](crispy_coreui.md).
 - [Theme internals](theme_internals.md): what is overridden and why, and every hook the theme uses.
 - [Demo](demo.md): Acme Roasters, a back office for a coffee roastery, built with django-crud-views and this theme.
+  Live at [django-crud-views-coreui-demo.onrender.com](https://django-crud-views-coreui-demo.onrender.com).
 - [Development](development.md): repository layout, tests, vendoring scripts.
 
 ## Attribution

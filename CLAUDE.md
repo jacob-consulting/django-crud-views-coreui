@@ -24,13 +24,16 @@ under `src/` and a demo project under `example/`. Supported: Python 3.12-3.15 x 
   the pack's layout objects on purpose); icon names are semantic strings (`"customer"`), mapped to `cil-*` in
   `ACME_ICONS`. The demo is kept in step with the Tabler theme's copy; what differs and why is in
   `dev/acme_example_drift.md`.
+- Public demo on Render: `render.yaml` + `requirements/demo.txt` + `example/config/settings_demo.py` (whitenoise,
+  `boot.py`, `ratelimit.py` with `templates/project/429.html`, `urls_demo.py` without the admin);
+  `.github/workflows/demo.yml` deploys when started by hand (tag trigger off until the first release), resets nightly.
 
 `../django-crud-views` and `../django-crud-views-extensions` are editable path sources (`[tool.uv.sources]`), because the
 theme tracks unreleased upstream features. Both checkouts are read-only for this repo: gaps are worked around here and
-logged in `superpowers/notes/upstream-tracker.md`. nox installs django-crud-views from GitHub `main` (`CRUD_VIEWS` in
-`noxfile.py`, overridable with the `CRUD_VIEWS_SPEC` environment variable that django-crud-views' downstream canary
-sets) until 1.0.0rc1 is on PyPI, and the declared floor stays lower; `scripts/check_release_floor.py` guards
-the publish step.
+logged in `superpowers/notes/upstream-tracker.md`. nox and the Render demo install django-crud-views from GitHub `main`
+(`CRUD_VIEWS` in `noxfile.py`, overridable with the `CRUD_VIEWS_SPEC` environment variable that django-crud-views'
+downstream canary sets, and `requirements/demo.txt`) until 1.0.0rc1 is on PyPI, and the declared floor stays lower;
+`scripts/check_release_floor.py` guards the publish step and refuses either git install.
 
 ## Commands
 
