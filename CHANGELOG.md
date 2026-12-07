@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `django_coreui`: the page footer is an overridable include, `django_coreui/includes/footer.html`. The demo's footer
+  links to the django-crud-views docs and GitHub.
 - CI: `publish.yml` publishes to PyPI on a `v*` tag, after the release floor check, tests, docs and lint.
 - Repository scaffold for the `django-crud-views-coreui` distribution (`django_coreui`, `crud_views_coreui`).
 - `django_coreui`: CoreUI 5.9.1 (free) admin layout, sign-in page, `{% icon %}` tag with CoreUI Icons Free 3.1.0 and

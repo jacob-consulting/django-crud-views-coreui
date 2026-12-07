@@ -496,6 +496,14 @@ class LayoutTests(SimpleTestCase):
         self.assertIn(f"CoreUI</a> {COREUI_VERSION}", render_page())
         self.assertNotIn("5.9.1", (TEMPLATES / "django_coreui" / "layouts" / "app.html").read_text())
 
+    def test_layout_footer_is_an_overridable_include(self):
+        layout = (TEMPLATES / "django_coreui" / "layouts" / "app.html").read_text()
+        self.assertIn('{% include "django_coreui/includes/footer.html" %}', layout)
+        self.assertNotIn("<footer", layout)
+
+    def test_default_footer_has_no_crud_views_links(self):
+        self.assertNotIn("django-crud-views", (TEMPLATES / "django_coreui" / "includes" / "footer.html").read_text())
+
     def test_page_heading_wraps_page_title(self):
         html = render_page('{% extends "django_coreui/layouts/app.html" %}{% block page_title %}Probe{% endblock %}')
         self.assertRegex(html, r"<h1[^>]*>Probe</h1>")

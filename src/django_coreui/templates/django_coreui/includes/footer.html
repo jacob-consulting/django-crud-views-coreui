@@ -1,0 +1,6 @@
+{% load coreui %}
+{# The page footer of layouts/app.html. A project overrides this file to change the footer. #}
+<footer class="footer px-4 d-print-none">
+  <div>Copyright © {% now "Y" %} {% include "django_coreui/includes/site_name.html" %}</div>
+  <div class="ms-auto">Powered by <a href="https://coreui.io/bootstrap/docs/" target="_blank" rel="noopener">CoreUI</a> {% coreui_version %}</div>
+</footer>
