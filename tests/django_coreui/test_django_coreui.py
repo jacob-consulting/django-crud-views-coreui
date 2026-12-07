@@ -494,7 +494,8 @@ class LayoutTests(SimpleTestCase):
         from django_coreui.assets import COREUI_VERSION
 
         self.assertIn(f"CoreUI</a> {COREUI_VERSION}", render_page())
-        self.assertNotIn("5.9.1", (TEMPLATES / "django_coreui" / "layouts" / "app.html").read_text())
+        for name in ("layouts/app.html", "includes/footer.html"):
+            self.assertNotIn("5.9.1", (TEMPLATES / "django_coreui" / name).read_text())
 
     def test_layout_footer_is_an_overridable_include(self):
         layout = (TEMPLATES / "django_coreui" / "layouts" / "app.html").read_text()
