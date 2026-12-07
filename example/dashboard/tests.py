@@ -68,6 +68,9 @@ class DashboardTests(TestCase):
         # The inlined brand icon follows the text colour (dark mode), like the {% icon %} output.
         github = re.search(r'<svg[^>]*class="[^"]*cib-github[^"]*"[^>]*>', footer).group(0)
         self.assertIn('fill="currentColor"', github)
+        # Not link-secondary: CoreUI keeps it a fixed grey, too faint on the dark footer.
+        # The links take the same colour as the CoreUI link.
+        self.assertNotIn("link-secondary", footer)
 
 
 class DemoAccountTests(TestCase):
