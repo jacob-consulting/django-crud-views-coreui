@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- CI: `publish.yml` publishes to PyPI on a `v*` tag, after the release floor check, tests, docs and lint.
 - Repository scaffold for the `django-crud-views-coreui` distribution (`django_coreui`, `crud_views_coreui`).
 - `django_coreui`: CoreUI 5.9.1 (free) admin layout, sign-in page, `{% icon %}` tag with CoreUI Icons Free 3.1.0 and
   `COREUI_ICON_ALIASES`, colour-mode and sidebar switch, the `crispy_coreui` template pack, and the

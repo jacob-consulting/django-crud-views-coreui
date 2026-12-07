@@ -100,12 +100,28 @@ See [Icons](icons.md).
 
 1. Once django-crud-views 1.0.0rc1 is on PyPI: replace the git default of `CRUD_VIEWS` in `noxfile.py` with the PyPI
    requirement `django-crud-views[workflow,polymorphic,guardian,ordered]>=1.0.0rc1` (keep the `CRUD_VIEWS_SPEC`
-   override: django-crud-views' downstream canary uses it), raise the floor in
-   `pyproject.toml` to `django-crud-views (>=1.0.0rc1)`.
+   override: django-crud-views' downstream canary uses it); remove the git line from
+   `requirements/demo.txt`; raise the floor in `pyproject.toml` to `django-crud-views (>=1.0.0rc1)`; flip
+   `test_repository_is_not_releasable_yet` in `tests/django_coreui/test_release_floor.py`; enable the tag trigger in
+   `.github/workflows/demo.yml`.
 2. Update `CHANGELOG.md`.
 3. The first release is the version already in the files: `git tag v0.1.0`. Later ones:
    `uv run bump-my-version bump patch` (or `minor`/`major`), which updates `pyproject.toml`, both `__init__.py`,
    `README.md` and `docs/index.md`, commits and tags `v<version>`.
+4. `git push --follow-tags`. The tag runs `publish.yml` (release floor check, tests, docs, lint, PyPI) and, once its
+   tag trigger is enabled, `demo.yml` (deploys that commit to Render).
 
-`scripts/check_release_floor.py` refuses a release while the django-crud-views floor is below 1.0.0rc1. CI workflows,
-Read the Docs and a hosted demo are not set up yet.
+`publish.yml` refuses to publish while the django-crud-views floor is below 1.0.0rc1
+(`scripts/check_release_floor.py`).
+
+## One-time account setup
+
+- **GitHub**: repository `jacob-consulting/django-crud-views-coreui`, public; environment `pypi`; secrets
+  `CODECOV_TOKEN`, `RENDER_API_KEY`, `RENDER_SERVICE_ID`; variable `DEMO_URL` (the Render URL).
+- **PyPI**: a trusted publisher for project `django-crud-views-coreui`: owner `jacob-consulting`, repository
+  `django-crud-views-coreui`, workflow `publish.yml`, environment `pypi`.
+- **Read the Docs**: import the repository; `.readthedocs.yaml` configures the build.
+- **Codecov**: add the repository and copy its upload token into `CODECOV_TOKEN`.
+- **Render**: New → Blueprint from the repository (`render.yaml`); copy the service id into `RENDER_SERVICE_ID` and
+  an API key into `RENDER_API_KEY`. Deploys come from `demo.yml` only (`autoDeploy: false`); run it by hand
+  (Actions → demo → Run workflow on `main`) to deploy before the first release.

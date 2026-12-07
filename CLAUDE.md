@@ -33,7 +33,7 @@ theme tracks unreleased upstream features. Both checkouts are read-only for this
 logged in `superpowers/notes/upstream-tracker.md`. nox and the Render demo install django-crud-views from GitHub `main`
 (`CRUD_VIEWS` in `noxfile.py`, overridable with the `CRUD_VIEWS_SPEC` environment variable that django-crud-views'
 downstream canary sets, and `requirements/demo.txt`) until 1.0.0rc1 is on PyPI, and the declared floor stays lower;
-`scripts/check_release_floor.py` guards the publish step and refuses either git install.
+`scripts/check_release_floor.py` guards `publish.yml` (a `v*` tag publishes to PyPI) and refuses either git install.
 
 ## Commands
 
