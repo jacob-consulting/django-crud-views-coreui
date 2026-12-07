@@ -35,9 +35,6 @@
       </main>
     </div>
   </div>
-  <footer class="footer px-4 d-print-none">
-    <div>Copyright © {% now "Y" %} {% include "django_coreui/includes/site_name.html" %}</div>
-    <div class="ms-auto">Powered by <a href="https://coreui.io/bootstrap/docs/" target="_blank" rel="noopener">CoreUI</a> {% coreui_version %}</div>
-  </footer>
+  {% include "django_coreui/includes/footer.html" %}
 </div>
 {% endblock %}

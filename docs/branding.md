@@ -11,6 +11,7 @@ listed in `TEMPLATES[0]["DIRS"]`, which Django searches before app templates.
 | `django_coreui/includes/nav_menu.html` | empty | The sidebar menu entries (see below) |
 | `django_coreui/includes/user_menu_items.html` | admin links for staff, Sign out | The user dropdown in the header (keep the Sign out form when overriding) |
 | `django_coreui/includes/layout_defaults.html` | empty (comments only) | The project's default colour mode and sidebar (see [Layouts](layouts.md)) |
+| `django_coreui/includes/footer.html` | copyright, Powered by CoreUI and its version | The page footer |
 
 Other includes (`header.html`, `sidebar.html`, `messages.html`, `layout_switch_menu.html`, `assets.html`) are part of
 the layout; `field.html` renders one bound field in CoreUI markup for hand-written forms.
