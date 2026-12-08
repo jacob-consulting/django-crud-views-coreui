@@ -26,14 +26,16 @@ under `src/` and a demo project under `example/`. Supported: Python 3.12-3.15 x 
   `dev/acme_example_drift.md`.
 - Public demo on Render: `render.yaml` + `requirements/demo.txt` + `example/config/settings_demo.py` (whitenoise,
   `boot.py`, `ratelimit.py` with `templates/project/429.html`, `urls_demo.py` without the admin);
-  `.github/workflows/demo.yml` deploys when started by hand (tag trigger off until the first release), resets nightly.
+  `.github/workflows/demo.yml` deploys on `v*` tags and when started by hand, resets nightly.
 
-`../django-crud-views` and `../django-crud-views-extensions` are editable path sources (`[tool.uv.sources]`), because the
-theme tracks unreleased upstream features. Both checkouts are read-only for this repo: gaps are worked around here and
-logged in `superpowers/notes/upstream-tracker.md`. nox and the Render demo install django-crud-views from GitHub `main`
+django-crud-views (`>=1.0.0rc1`) and django-crud-views-extensions come from PyPI everywhere: local `uv sync`, nox
 (`CRUD_VIEWS` in `noxfile.py`, overridable with the `CRUD_VIEWS_SPEC` environment variable that django-crud-views'
-downstream canary sets, and `requirements/demo.txt`) until 1.0.0rc1 is on PyPI, and the declared floor stays lower;
-`scripts/check_release_floor.py` guards `publish.yml` (a `v*` tag publishes to PyPI) and refuses either git install.
+downstream canary sets) and the Render demo (`pip install ".[examples]"`). To work against unreleased upstream code,
+uncomment the `[tool.uv.sources]` block in `pyproject.toml` (editable sibling checkouts `../django-crud-views`,
+`../django-crud-views-extensions`) and `uv sync`; never commit it or the `uv.lock` it changes; nox ignores it
+(`--no-sources`). The sibling checkouts are read-only for this repo: gaps are worked around here and logged in
+`superpowers/notes/upstream-tracker.md`. `scripts/check_release_floor.py` guards `publish.yml` (a `v*` tag publishes
+to PyPI): it fails if the floor drops below 1.0.0rc1 or a git install of crud-views comes back.
 
 ## Commands
 
@@ -49,7 +51,7 @@ uv run pytest -n auto tests/crispy_coreui                                       
 uv run pytest -n auto tests/crud_views_coreui --ds tests.crud_views_coreui.settings    # theme (own test app)
 uv run pytest -n auto tests/django_coreui --ds tests.django_coreui.settings            # shell, packaging scripts
 cd example && uv run pytest -n auto                                                    # demo apps (pytest-django)
-task test          # all of the above plus the system check, against the sibling checkouts
+task test          # all of the above plus the system check
 task test:matrix   # uvx nox: tests, examples, package, docs
 uv run python example/manage.py check --fail-level WARNING   # includes the coreui checks
 uvx nox -s docs    # mkdocs, strict

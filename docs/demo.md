@@ -22,8 +22,8 @@ cd django-crud-views-coreui
 task up      # uv sync, migrate, superuser admin/admin, seed the demo data, runserver
 ```
 
-Open <http://127.0.0.1:8000/> and sign in. See [Development](development.md) for running it without Task, and for the
-sibling checkouts of django-crud-views that local development uses.
+Open <http://127.0.0.1:8000/> and sign in. See [Development](development.md) for running it without Task, and for developing
+against an unreleased django-crud-views.
 
 ## Accounts
 
