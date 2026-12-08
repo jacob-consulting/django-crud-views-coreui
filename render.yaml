@@ -1,6 +1,5 @@
 # Render Blueprint for the public demo of example/ (Acme Roasters).
-# Deploys are driven by .github/workflows/demo.yml through the Render API (started by hand until the first release),
-# never by pushes (autoDeploy: false).
+# Deploys are driven by .github/workflows/demo.yml through the Render API, never by pushes (autoDeploy: false).
 # The free plan's filesystem is ephemeral: a start normally sees a fresh SQLite database. seed_demo --reset also
 # copes with one that already has the data, and the showcase seed runs only on an empty table.
 services:

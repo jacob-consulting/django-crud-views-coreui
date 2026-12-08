@@ -1163,8 +1163,9 @@ class WorkflowBadgeTests(SimpleTestCase):
     def test_badge_uses_current_upstream_source(self):
         import crud_views_workflow.lib.mixins as mixins
 
-        # The installed crud_views_workflow (sibling checkout locally, git main under nox); CV_WORKFLOW_UPSTREAM_SRC
-        # pins a specific source tree. Either way the badge template must come from that same tree, not a theme copy.
+        # The installed crud_views_workflow (PyPI, or a sibling checkout with [tool.uv.sources] on);
+        # CV_WORKFLOW_UPSTREAM_SRC pins a specific source tree. Either way the badge template must come from that same
+        # tree, not a theme copy.
         installed = Path(mixins.__file__).resolve().parents[2]
         upstream = Path(os.environ.get("CV_WORKFLOW_UPSTREAM_SRC", installed)).resolve()
         self.assertEqual(Path(mixins.__file__).resolve(), upstream / "crud_views_workflow/lib/mixins.py")

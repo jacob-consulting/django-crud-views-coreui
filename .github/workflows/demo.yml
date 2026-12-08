@@ -1,12 +1,11 @@
-# Public demo on Render (render.yaml). Deploys the commit it runs on when started by hand; wipes the demo data daily.
-# Enable the tag trigger at the first release.
+# Public demo on Render (render.yaml). Deploys the commit of a release tag, or the one it runs on when started by hand;
+# wipes the demo data daily.
 # Needs secrets RENDER_API_KEY, RENDER_SERVICE_ID and the repository variable DEMO_URL.
 name: demo
 
 on:
-  # enable at the first release (Tabler deploys on release tags)
-  # push:
-  #   tags: ["v*"]
+  push:
+    tags: ["v*"]
   workflow_dispatch:
     inputs:
       reset_only:
@@ -28,8 +27,7 @@ env:
 
 jobs:
   deploy:
-    # add `github.event_name == 'push' ||` when the tag trigger is enabled
-    if: github.event_name == 'workflow_dispatch' && !inputs.reset_only
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.reset_only)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
