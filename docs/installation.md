@@ -6,9 +6,8 @@ pip install django-crud-views-coreui
 
 This installs django-crud-views (1.0.0rc1 or later; the theme needs its 1.0 hooks), django-crispy-forms and
 crispy-bootstrap5 with it. A lock or constraints file that pins an older django-crud-views fails to resolve: raise that
-pin. For django-crud-views' optional
-features (workflow, polymorphic, ordered, guardian) install its extras as usual, e.g.
-`pip install "django-crud-views[workflow]"`. The theme styles the type-ahead widgets of
+pin. For django-crud-views' optional features (workflow, polymorphic, ordered, guardian) install its extras as usual,
+e.g. `pip install "django-crud-views[workflow]"`. The theme styles the type-ahead widgets of
 [django-crud-views-extensions](https://github.com/jacob-consulting/django-crud-views-extensions) from version 0.4.0 on,
 whose skins read the same `--cv-*` tokens as django-crud-views.
 
