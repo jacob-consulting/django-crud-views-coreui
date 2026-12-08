@@ -1,7 +1,9 @@
 """scripts/check_release_floor.py: publish.yml refuses to publish while the crud-views floor is below 1.0.0rc1."""
 
+import os
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -80,3 +82,12 @@ def test_released_dependency_files_pass(tmp_path):
     (tmp_path / "requirements").mkdir()
     (tmp_path / "requirements" / "demo.txt").write_text("gunicorn>=23\n")
     assert run(pyproject).returncode == 0
+
+
+@pytest.mark.skipif(not os.environ.get("CI"), reason="enabling the sources locally is allowed; committing them is not")
+def test_uv_sources_stay_commented_out():
+    # [tool.uv.sources] points at sibling checkouts for unreleased upstream work. Committed uncommented, a fresh clone
+    # without ../django-crud-views cannot `task setup`, while nox (--no-sources) and publishing stay green. CI checks
+    # the committed file; locally the block may be on while working against an unreleased django-crud-views.
+    pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text())
+    assert "sources" not in pyproject.get("tool", {}).get("uv", {}), "comment out [tool.uv.sources] before committing"

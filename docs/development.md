@@ -40,9 +40,10 @@ Run `unset VIRTUAL_ENV` before `uv` commands if your shell sets one.
 To try upstream work before it is on PyPI (say, an rc2), clone
 [django-crud-views](https://github.com/jacob-consulting/django-crud-views) and
 [django-crud-views-extensions](https://github.com/jacob-consulting/django-crud-views-extensions) next to this
-repository, uncomment the `[tool.uv.sources]` block in `pyproject.toml` and run `task install` (`uv sync --extra examples --extra
-test --extra dev`; a bare `uv sync` drops the test and dev tools). Both are then installed editable from `../`. Don't
-commit the block or the `uv.lock` it changes: comment it out again and run `task install` to return to PyPI. nox always installs from PyPI (`--no-sources`).
+repository, uncomment the `[tool.uv.sources]` block in `pyproject.toml` and run `task install` (`uv sync --extra
+examples --extra test --extra dev`; a bare `uv sync` drops the test and dev tools). Both are then installed editable
+from `../`. Don't commit the block or the `uv.lock` it changes: comment it out again and run `task install` to return to
+PyPI. nox always installs from PyPI (`--no-sources`).
 
 ## Tests
 
@@ -64,9 +65,10 @@ packaging mistake fails the tests:
 uvx nox -s docs    # the documentation, strict
 ```
 
-The matrix is Python 3.12-3.15 x Django 4.2, 5.2, 6.1 (Django 4.2 only on Python 3.12 and 3.13). nox (and
-the Render demo) install django-crud-views 1.0.0rc1 or later from PyPI, even with the sibling sources enabled
-(`CRUD_VIEWS` in `noxfile.py`, overridable with `CRUD_VIEWS_SPEC`, which django-crud-views' downstream canary sets).
+The matrix is Python 3.12-3.15 x Django 4.2, 5.2, 6.1 (Django 4.2 only on Python 3.12 and 3.13). nox
+installs django-crud-views 1.0.0rc1 or later from PyPI, even with the sibling sources enabled (`--no-sources`;
+`CRUD_VIEWS` in `noxfile.py`, overridable with `CRUD_VIEWS_SPEC`, which django-crud-views' downstream canary sets). So
+does the Render demo, through `pip install ".[examples]"`.
 
 Lint with ruff:
 
