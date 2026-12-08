@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 (2026-12-08)
 
 - `django_coreui`: the page footer is an overridable include, `django_coreui/includes/footer.html`. The demo's footer
   links to the django-crud-views docs and GitHub.

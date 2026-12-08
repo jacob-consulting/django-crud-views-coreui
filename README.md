@@ -22,7 +22,6 @@ One distribution, two Django apps:
   django-crispy-forms template pack.
 
 Python 3.12-3.15, Django 4.2, 5.2 and 6.1. CoreUI loads from the jsDelivr CDN with Subresource Integrity hashes.
-Work in progress: not released yet.
 
 - Source and issues: https://github.com/jacob-consulting/django-crud-views-coreui
 - Documentation: https://django-crud-views-coreui.readthedocs.io/
