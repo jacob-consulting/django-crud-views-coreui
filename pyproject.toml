@@ -76,8 +76,9 @@ Issues = "https://github.com/jacob-consulting/django-crud-views-coreui/issues"
 Changelog = "https://github.com/jacob-consulting/django-crud-views-coreui/blob/main/CHANGELOG.md"
 
 # django-crud-views and django-crud-views-extensions come from PyPI. To develop against unreleased upstream work in
-# sibling checkouts, uncomment this block and run `uv sync`; don't commit it (or the uv.lock it changes). nox ignores
-# it (--no-sources).
+# sibling checkouts, uncomment this block and run `task install` (a bare `uv sync` drops the extras); comment it out
+# and run `task install` again to return to PyPI. Don't commit it (or the uv.lock it changes). nox ignores it
+# (--no-sources).
 # [tool.uv.sources]
 # django-crud-views = { path = "../django-crud-views", editable = true }
 # django-crud-views-extensions = { path = "../django-crud-views-extensions", editable = true }

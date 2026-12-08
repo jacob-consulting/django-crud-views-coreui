@@ -40,9 +40,9 @@ Run `unset VIRTUAL_ENV` before `uv` commands if your shell sets one.
 To try upstream work before it is on PyPI (say, an rc2), clone
 [django-crud-views](https://github.com/jacob-consulting/django-crud-views) and
 [django-crud-views-extensions](https://github.com/jacob-consulting/django-crud-views-extensions) next to this
-repository, uncomment the `[tool.uv.sources]` block in `pyproject.toml` and run `uv sync --extra examples --extra test
---extra dev`. Both are then installed editable from `../`. Don't commit the block or the `uv.lock` it changes:
-comment it out again and run `uv sync` to return to PyPI. nox always installs from PyPI (`--no-sources`).
+repository, uncomment the `[tool.uv.sources]` block in `pyproject.toml` and run `task install` (`uv sync --extra examples --extra
+test --extra dev`; a bare `uv sync` drops the test and dev tools). Both are then installed editable from `../`. Don't
+commit the block or the `uv.lock` it changes: comment it out again and run `task install` to return to PyPI. nox always installs from PyPI (`--no-sources`).
 
 ## Tests
 

@@ -32,7 +32,8 @@ django-crud-views (`>=1.0.0rc1`) and django-crud-views-extensions come from PyPI
 (`CRUD_VIEWS` in `noxfile.py`, overridable with the `CRUD_VIEWS_SPEC` environment variable that django-crud-views'
 downstream canary sets) and the Render demo (`pip install ".[examples]"`). To work against unreleased upstream code,
 uncomment the `[tool.uv.sources]` block in `pyproject.toml` (editable sibling checkouts `../django-crud-views`,
-`../django-crud-views-extensions`) and `uv sync`; never commit it or the `uv.lock` it changes; nox ignores it
+`../django-crud-views-extensions`) and run `task install` (not a bare `uv sync`, which drops the extras); comment it out
+and run `task install` again to return to PyPI; never commit it or the `uv.lock` it changes; nox ignores it
 (`--no-sources`). The sibling checkouts are read-only for this repo: gaps are worked around here and logged in
 `superpowers/notes/upstream-tracker.md`. `scripts/check_release_floor.py` guards `publish.yml` (a `v*` tag publishes
 to PyPI): it fails if the floor drops below 1.0.0rc1 or a git install of crud-views comes back.
